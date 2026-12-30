@@ -1,0 +1,6696 @@
+{
+  "_provenance": {
+    "source_role": "Low-label prostate K=2 seed=1 per-run results and OOF summaries",
+    "cleaning_policy": "Legacy internal keys renamed per LEGACY_KEY_MAPPING.md; local filesystem path fields removed. Zero metric values altered."
+  },
+  "k_lab": 2,
+  "args": {
+    "img_size": 224,
+    "batch_size": 16,
+    "lora_r": 8,
+    "seed": 1,
+    "local_steps": 160,
+    "sup_rounds": 25,
+    "sup_steps_per_round": 10,
+    "ft_steps": 45,
+    "semi_rounds": 20,
+    "semi_steps_per_round": 12,
+    "lr": 0.0005,
+    "semi_lr": 0.00025,
+    "ft_lr": 0.0001,
+    "lambda_u": 0.5,
+    "conf_thresh": 0.85,
+    "k_list": [
+      1,
+      2
+    ]
+  },
+  "elapsed_minutes": 63.39,
+  "selected_labeled_patients": {
+    "fold_0": {
+      "RUNMC": [
+        "Case22",
+        "Case05"
+      ],
+      "BMC": [
+        "Case05",
+        "Case19"
+      ],
+      "I2CVB": [
+        "Case09",
+        "Case02"
+      ],
+      "UCL": [
+        "Case26",
+        "Case32"
+      ],
+      "BIDMC": [
+        "Case04",
+        "Case05"
+      ],
+      "HK": [
+        "Case39",
+        "Case40"
+      ]
+    },
+    "fold_1": {
+      "RUNMC": [
+        "Case26",
+        "Case19"
+      ],
+      "BMC": [
+        "Case15",
+        "Case12"
+      ],
+      "I2CVB": [
+        "Case14",
+        "Case03"
+      ],
+      "UCL": [
+        "Case30",
+        "Case35"
+      ],
+      "BIDMC": [
+        "Case09",
+        "Case08"
+      ],
+      "HK": [
+        "Case41",
+        "Case42"
+      ]
+    },
+    "fold_2": {
+      "RUNMC": [
+        "Case05",
+        "Case22"
+      ],
+      "BMC": [
+        "Case02",
+        "Case01"
+      ],
+      "I2CVB": [
+        "Case02",
+        "Case09"
+      ],
+      "UCL": [
+        "Case27",
+        "Case36"
+      ],
+      "BIDMC": [
+        "Case00",
+        "Case02"
+      ],
+      "HK": [
+        "Case49",
+        "Case46"
+      ]
+    }
+  },
+  "summaries": {
+    "1_Local-Only(Lab)": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 81.04518890741747,
+          "std_dice": 8.603937766862892,
+          "mean_hd95": 6.861280835513878,
+          "std_hd95": 2.62206254395341,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 79.6524675683402,
+          "std_dice": 8.380591064261466,
+          "mean_hd95": 8.87733002327717,
+          "std_hd95": 11.606831699555864,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 67.76637620414692,
+          "std_dice": 15.589997658866048,
+          "mean_hd95": 9.477306038627669,
+          "std_hd95": 5.192851481433139,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 77.5405809531985,
+          "std_dice": 3.249364186695421,
+          "mean_hd95": 11.261152284834923,
+          "std_hd95": 16.002268886154912,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 79.5246528392902,
+          "std_dice": 11.450741841928664,
+          "mean_hd95": 6.197205642090311,
+          "std_hd95": 3.226769604982147,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 79.96101893623809,
+          "std_dice": 8.154754947526179,
+          "mean_hd95": 6.010553676227002,
+          "std_hd95": 2.7216127248100666,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 77.5817142347719,
+      "worst_site": "I2CVB",
+      "worst_dice": 67.76637620414692,
+      "macro_hd95": 8.114138083428491,
+      "worst_hd95_site": "UCL",
+      "worst_hd95": 11.261152284834923
+    },
+    "2_FedAvg-LoRA(Lab)": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 84.2997440633409,
+          "std_dice": 8.9330202728282,
+          "mean_hd95": 5.458039287488437,
+          "std_hd95": 1.9843571910982136,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 82.94995176415031,
+          "std_dice": 5.076139829841039,
+          "mean_hd95": 7.519145685412868,
+          "std_hd95": 8.681574485490469,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 71.31936960789025,
+          "std_dice": 7.276363038650691,
+          "mean_hd95": 16.101809442860723,
+          "std_hd95": 15.82684545643844,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 83.5206413749999,
+          "std_dice": 2.3297058560961066,
+          "mean_hd95": 8.851382380625418,
+          "std_hd95": 8.082061568365791,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 77.51411668661693,
+          "std_dice": 15.956051609845463,
+          "mean_hd95": 6.425448241954186,
+          "std_hd95": 3.1124877316970956,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 84.7491949599997,
+          "std_dice": 4.799375407786963,
+          "mean_hd95": 5.022048209208215,
+          "std_hd95": 2.2882248438147963,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 80.72550307616633,
+      "worst_site": "I2CVB",
+      "worst_dice": 71.31936960789025,
+      "macro_hd95": 8.229645541258309,
+      "worst_hd95_site": "I2CVB",
+      "worst_hd95": 16.101809442860723
+    },
+    "3_FedAvg-LoRA+Local-FT(Lab)": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 85.19219865453972,
+          "std_dice": 6.038016861117382,
+          "mean_hd95": 5.355278632117873,
+          "std_hd95": 2.05424819769504,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 81.79917456970094,
+          "std_dice": 7.544179486612487,
+          "mean_hd95": 7.61379851651403,
+          "std_hd95": 8.970728840168483,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 73.92536951656481,
+          "std_dice": 8.289157943569652,
+          "mean_hd95": 6.980050920243389,
+          "std_hd95": 2.214835005961428,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 84.06373457476062,
+          "std_dice": 2.4279345329923214,
+          "mean_hd95": 17.06258625423693,
+          "std_hd95": 21.96851016938723,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 80.3951964762751,
+          "std_dice": 12.761472722707547,
+          "mean_hd95": 8.463694645913373,
+          "std_hd95": 9.683117807855295,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 85.11653234052204,
+          "std_dice": 3.2114395200886023,
+          "mean_hd95": 4.819761737265689,
+          "std_hd95": 1.3564244961688308,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 81.74870102206053,
+      "worst_site": "I2CVB",
+      "worst_dice": 73.92536951656481,
+      "macro_hd95": 8.382528451048547,
+      "worst_hd95_site": "UCL",
+      "worst_hd95": 17.06258625423693
+    },
+    "4_FedSemi-MT+Local-FT": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 85.0206566720775,
+          "std_dice": 7.34969575325268,
+          "mean_hd95": 5.236498518120787,
+          "std_hd95": 1.8604087249438024,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 84.66239319141738,
+          "std_dice": 4.564842022512366,
+          "mean_hd95": 5.611193959159063,
+          "std_hd95": 2.932781841592729,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 75.82029306142343,
+          "std_dice": 6.329606074538344,
+          "mean_hd95": 8.915513271228352,
+          "std_hd95": 3.845270541133145,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 85.58440927126003,
+          "std_dice": 2.960086980438063,
+          "mean_hd95": 4.696427916937464,
+          "std_hd95": 1.5073802515494583,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 81.36026608812766,
+          "std_dice": 13.111662183557902,
+          "mean_hd95": 8.400999749130152,
+          "std_hd95": 9.658149825554213,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 86.01133477725347,
+          "std_dice": 3.585096230109443,
+          "mean_hd95": 4.609181480594784,
+          "std_hd95": 1.383846843447145,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 83.07655884359325,
+      "worst_site": "I2CVB",
+      "worst_dice": 75.82029306142343,
+      "macro_hd95": 6.2449691491951,
+      "worst_hd95_site": "I2CVB",
+      "worst_hd95": 8.915513271228352
+    },
+    "5_Centralized-Semi": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 86.63978013606103,
+          "std_dice": 6.219664309925015,
+          "mean_hd95": 5.02187310215495,
+          "std_hd95": 2.849220803195989,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 84.83773935493133,
+          "std_dice": 4.351313991221574,
+          "mean_hd95": 5.614714139699921,
+          "std_hd95": 3.533815722041274,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 76.90151947910788,
+          "std_dice": 10.353723412363752,
+          "mean_hd95": 6.742734556341068,
+          "std_hd95": 3.4630538343844672,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 87.37153684938968,
+          "std_dice": 3.2848910165930434,
+          "mean_hd95": 4.137251638428161,
+          "std_hd95": 1.0985192853793957,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 85.44717416070561,
+          "std_dice": 8.709122606451333,
+          "mean_hd95": 4.6093109777735455,
+          "std_hd95": 2.297251870508749,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 86.90477206449826,
+          "std_dice": 3.7958353272769525,
+          "mean_hd95": 4.465088661453099,
+          "std_hd95": 1.559597819496356,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 84.68375367411564,
+      "worst_site": "I2CVB",
+      "worst_dice": 76.90151947910788,
+      "macro_hd95": 5.098495512641791,
+      "worst_hd95_site": "I2CVB",
+      "worst_hd95": 6.742734556341068
+    },
+    "5a_Centralized-Lab(Diag)": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 87.64531024407638,
+          "std_dice": 4.17191591550003,
+          "mean_hd95": 4.69334997652121,
+          "std_hd95": 2.4520980786012445,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 84.41643375606036,
+          "std_dice": 5.526448505773282,
+          "mean_hd95": 5.665692213032861,
+          "std_hd95": 4.144576434395805,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 78.50967717480644,
+          "std_dice": 8.409995533835065,
+          "mean_hd95": 5.665069085865054,
+          "std_hd95": 2.613877584482214,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 86.38869187935325,
+          "std_dice": 3.8831513964277096,
+          "mean_hd95": 5.70827769246417,
+          "std_hd95": 4.400779809820708,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 82.83492401058403,
+          "std_dice": 11.53548507665085,
+          "mean_hd95": 5.499559872594659,
+          "std_hd95": 3.529847981441582,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 87.21019549460948,
+          "std_dice": 3.753698317450052,
+          "mean_hd95": 4.330037369972287,
+          "std_hd95": 1.507837599638567,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 84.50087209324832,
+      "worst_site": "I2CVB",
+      "worst_dice": 78.50967717480644,
+      "macro_hd95": 5.2603310350750405,
+      "worst_hd95_site": "UCL",
+      "worst_hd95": 5.70827769246417
+    },
+    "6_Centralized-Pooled-Full-Reference": {
+      "sites": {
+        "RUNMC": {
+          "n_patients": 30,
+          "mean_dice": 91.41355863255372,
+          "std_dice": 2.686906543342194,
+          "mean_hd95": 3.2864820004400217,
+          "std_hd95": 0.6687889678885276,
+          "n_pred_empty": 0
+        },
+        "BMC": {
+          "n_patients": 30,
+          "mean_dice": 89.00703192259611,
+          "std_dice": 2.873353832350479,
+          "mean_hd95": 3.9691235260725564,
+          "std_hd95": 1.6648677388011084,
+          "n_pred_empty": 0
+        },
+        "I2CVB": {
+          "n_patients": 19,
+          "mean_dice": 83.62147474215331,
+          "std_dice": 7.2262234644217465,
+          "mean_hd95": 4.7496509266929365,
+          "std_hd95": 2.4309977994497762,
+          "n_pred_empty": 0
+        },
+        "UCL": {
+          "n_patients": 13,
+          "mean_dice": 89.47794934029989,
+          "std_dice": 3.404282052546772,
+          "mean_hd95": 3.729886430162482,
+          "std_hd95": 1.4184297020287107,
+          "n_pred_empty": 0
+        },
+        "BIDMC": {
+          "n_patients": 12,
+          "mean_dice": 88.781512925061,
+          "std_dice": 4.982283496308394,
+          "mean_hd95": 3.8943572722549398,
+          "std_hd95": 1.7582992100431187,
+          "n_pred_empty": 0
+        },
+        "HK": {
+          "n_patients": 12,
+          "mean_dice": 89.2865165955473,
+          "std_dice": 3.4558427351871432,
+          "mean_hd95": 3.5808277218891296,
+          "std_hd95": 1.1728781194450937,
+          "n_pred_empty": 0
+        }
+      },
+      "macro_dice": 88.5980073597019,
+      "worst_site": "I2CVB",
+      "worst_dice": 83.62147474215331,
+      "macro_hd95": 3.868387979585344,
+      "worst_hd95_site": "I2CVB",
+      "worst_hd95": 4.7496509266929365
+    }
+  },
+  "paired_bootstrap_centralized_pooled_minus_method": {
+    "1_Local-Only(Lab)": {
+      "diff_macro_dice": {
+        "mean": 11.028334752246733,
+        "ci_lo": 9.3670899516381,
+        "ci_hi": 12.845906000271093,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 16.02596433867913,
+        "ci_lo": 9.875264770623195,
+        "ci_hi": 23.26165855352187,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -4.263557828429299,
+        "ci_lo": -6.0463653498158205,
+        "ci_hi": -2.963899798292787,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 10.380095427492812,
+          "ci_lo": 8.050650179525114,
+          "ci_hi": 13.257913447471916,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 9.395985264550616,
+          "ci_lo": 6.863465966272311,
+          "ci_hi": 12.274688389650414,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 16.02190667499217,
+          "ci_lo": 9.875264770623195,
+          "ci_hi": 23.26165855352187,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 11.941368121429292,
+          "ci_lo": 10.1531801089404,
+          "ci_hi": 13.791073941569215,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 9.176803012242829,
+          "ci_lo": 4.948292569051376,
+          "ci_hi": 14.270029724331497,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 9.253850012772684,
+          "ci_lo": 5.561767472203756,
+          "ci_hi": 15.046585379270565,
+          "crosses_zero": false
+        }
+      }
+    },
+    "2_FedAvg-LoRA(Lab)": {
+      "diff_macro_dice": {
+        "mean": 7.861661104940506,
+        "ci_lo": 6.5402923666378,
+        "ci_hi": 9.394123183734049,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 12.583061108484664,
+        "ci_lo": 7.943504076496153,
+        "ci_hi": 17.183692895008484,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -4.346048214840175,
+        "ci_lo": -6.0013287931867225,
+        "ci_hi": -2.963456373950371,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 7.102714141471146,
+          "ci_lo": 5.13319374029955,
+          "ci_hi": 10.069051749271937,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 6.067427900217084,
+          "ci_lo": 4.576012936112538,
+          "ci_hi": 7.681829318073394,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 12.317520870082335,
+          "ci_lo": 7.775738491226854,
+          "ci_hi": 16.43521261639995,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 5.951259190517174,
+          "ci_lo": 4.217212184834588,
+          "ci_hi": 7.509779459955492,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 11.175303989592708,
+          "ci_lo": 6.395417042661689,
+          "ci_hi": 18.32521570354661,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 4.55574053776258,
+          "ci_lo": 3.1377853064859265,
+          "ci_hi": 6.062434458769846,
+          "crosses_zero": false
+        }
+      }
+    },
+    "3_FedAvg-LoRA+Local-FT(Lab)": {
+      "diff_macro_dice": {
+        "mean": 6.851832702070711,
+        "ci_lo": 5.773787244721928,
+        "ci_hi": 8.062825299776303,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 9.860983348392729,
+        "ci_lo": 5.794327930855528,
+        "ci_hi": 14.255357164999758,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -4.5255401713134,
+        "ci_lo": -6.795982576846113,
+        "ci_hi": -2.4655173731812603,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 6.2341795889660885,
+          "ci_lo": 4.892776963907749,
+          "ci_hi": 7.8776371900032025,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 7.237197659361937,
+          "ci_lo": 5.186299229528321,
+          "ci_hi": 9.467769739784083,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 9.752078200200645,
+          "ci_lo": 5.648864579136165,
+          "ci_hi": 13.966961904741687,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 5.408765459418671,
+          "ci_lo": 4.035797500552639,
+          "ci_hi": 6.826567774509343,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 8.315455132702581,
+          "ci_lo": 4.797917637992354,
+          "ci_hi": 13.468906598068884,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 4.163320171774339,
+          "ci_lo": 3.1638504986532103,
+          "ci_hi": 5.0031300872143625,
+          "crosses_zero": false
+        }
+      }
+    },
+    "4_FedSemi-MT+Local-FT": {
+      "diff_macro_dice": {
+        "mean": 5.511271201578789,
+        "ci_lo": 4.4304130564258655,
+        "ci_hi": 6.696149795741472,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 7.998936915146325,
+        "ci_lo": 3.60545726470767,
+        "ci_hi": 11.892295513436624,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -2.3833672642435673,
+        "ci_lo": -3.5549340985305315,
+        "ci_hi": -1.5934725596711308,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 6.376270623683921,
+          "ci_lo": 4.5549306008306,
+          "ci_hi": 8.609275342785654,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 4.351457347139452,
+          "ci_lo": 3.0164934597241198,
+          "ci_hi": 5.807236770097342,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 7.815711498898037,
+          "ci_lo": 3.4491878150158755,
+          "ci_hi": 11.431069494772679,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 3.894842289638832,
+          "ci_lo": 2.6522877983616904,
+          "ci_hi": 5.033648492582488,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 7.359246194606875,
+          "ci_lo": 4.223631300095908,
+          "ci_hi": 12.56620000968944,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 3.270099255505616,
+          "ci_lo": 2.3716887762509016,
+          "ci_hi": 4.1482565649046075,
+          "crosses_zero": false
+        }
+      }
+    },
+    "5_Centralized-Semi": {
+      "diff_macro_dice": {
+        "mean": 3.909232171814937,
+        "ci_lo": 2.959814554634016,
+        "ci_hi": 4.9820905322218545,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 6.7671404837129066,
+        "ci_lo": 2.705326837952776,
+        "ci_hi": 11.691066724892385,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -1.236245210761409,
+        "ci_lo": -1.677135693707384,
+        "ci_hi": -0.7976314930934509,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 4.76134175019437,
+          "ci_lo": 3.013938387682887,
+          "ci_hi": 6.751425654067304,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 4.149037065642691,
+          "ci_lo": 2.6770466981214995,
+          "ci_hi": 5.5254216668960865,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 6.768372511952506,
+          "ci_lo": 2.705326837952776,
+          "ci_hi": 11.691066724892385,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 2.1091713334847553,
+          "ci_lo": 0.9849813404577674,
+          "ci_hi": 3.185138948620432,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 3.301721980007981,
+          "ci_lo": 1.3566176818404678,
+          "ci_hi": 5.80075670358422,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 2.365748389607323,
+          "ci_lo": 1.4773340585284263,
+          "ci_hi": 3.3307788189760856,
+          "crosses_zero": false
+        }
+      }
+    },
+    "5a_Centralized-Lab(Diag)": {
+      "diff_macro_dice": {
+        "mean": 4.09982826451498,
+        "ci_lo": 3.152604956078794,
+        "ci_hi": 5.155482680985657,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 5.430487231958792,
+        "ci_lo": 1.6562958933355314,
+        "ci_hi": 9.793773146212146,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -1.401405020357307,
+        "ci_lo": -2.01311346888298,
+        "ci_hi": -0.862855556730381,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 3.764332896627988,
+          "ci_lo": 2.7573756002323484,
+          "ci_hi": 4.833196335490853,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 4.589293939978598,
+          "ci_lo": 2.9447878135861845,
+          "ci_hi": 6.447695875575461,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 5.189817779882944,
+          "ci_lo": 1.5450450304638768,
+          "ci_hi": 9.235297299731348,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 3.0940385659270726,
+          "ci_lo": 1.857310002409653,
+          "ci_hi": 4.645056068815127,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 5.894929049040889,
+          "ci_lo": 2.540375652325177,
+          "ci_hi": 10.051571764275316,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 2.0665573556323866,
+          "ci_lo": 1.3840284344772797,
+          "ci_hi": 2.708447508207771,
+          "crosses_zero": false
+        }
+      }
+    }
+  },
+  "paired_bootstrap_csemi_minus_method": {
+    "1_Local-Only(Lab)": {
+      "diff_macro_dice": {
+        "mean": 7.119102580431796,
+        "ci_lo": 5.616426739406371,
+        "ci_hi": 8.704457598166796,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 9.258823854966227,
+        "ci_lo": 3.4536380009341583,
+        "ci_hi": 15.867213337226483,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -3.0273126176678895,
+        "ci_lo": -4.88663059906766,
+        "ci_hi": -1.6905673702434791,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 5.618753677298443,
+          "ci_lo": 3.3279960813957707,
+          "ci_hi": 7.984633878226178,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 5.2469481989079245,
+          "ci_lo": 2.915051436159833,
+          "ci_hi": 7.7655424311951124,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 9.253534163039665,
+          "ci_lo": 3.436725234995925,
+          "ci_hi": 15.867213337226483,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 9.832196787944536,
+          "ci_lo": 8.403542801287026,
+          "ci_hi": 11.597565882888967,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 5.875081032234847,
+          "ci_lo": 2.931745925608757,
+          "ci_hi": 9.509734459619313,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 6.888101623165361,
+          "ci_lo": 3.2252266339605957,
+          "ci_hi": 11.933278729689109,
+          "crosses_zero": false
+        }
+      }
+    },
+    "2_FedAvg-LoRA(Lab)": {
+      "diff_macro_dice": {
+        "mean": 3.9524289331255678,
+        "ci_lo": 2.710103194980384,
+        "ci_hi": 5.253055201104737,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 5.815920624771758,
+        "ci_lo": 0.32004171711014956,
+        "ci_hi": 11.214320523736834,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -3.1098030040787648,
+        "ci_lo": -4.787999224390357,
+        "ci_hi": -1.7154882471745232,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 2.341372391276777,
+          "ci_lo": 0.5980638315416951,
+          "ci_hi": 4.4330194443681314,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 1.9183908345743943,
+          "ci_lo": 0.6843962238762881,
+          "ci_hi": 3.0784404503638045,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 5.5491483581298295,
+          "ci_lo": 0.11648729576436169,
+          "ci_hi": 10.831719213572956,
+          "crosses_zero": false
+        },
+        "UCL": {
+          "mean": 3.8420878570324186,
+          "ci_lo": 2.259574255355072,
+          "ci_hi": 5.415061572022765,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 7.873582009584727,
+          "ci_lo": 4.292249807373635,
+          "ci_hi": 12.80855342408716,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 2.1899921481552584,
+          "ci_lo": 0.6537595861522029,
+          "ci_hi": 3.916748669666362,
+          "crosses_zero": false
+        }
+      }
+    },
+    "3_FedAvg-LoRA+Local-FT(Lab)": {
+      "diff_macro_dice": {
+        "mean": 2.942600530255773,
+        "ci_lo": 2.115476571593181,
+        "ci_hi": 3.781475407955613,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 3.093842864679823,
+        "ci_lo": 0.0358348207079459,
+        "ci_hi": 6.272234965201903,
+        "crosses_zero": false
+      },
+      "diff_macro_hd95": {
+        "mean": -3.289294960551992,
+        "ci_lo": -5.563428882059855,
+        "ci_hi": -1.2723504192724286,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 1.4728378387717198,
+          "ci_lo": -0.24543748725437842,
+          "ci_hi": 3.0153346522782187,
+          "crosses_zero": true
+        },
+        "BMC": {
+          "mean": 3.0881605937192447,
+          "ci_lo": 1.2014998889792259,
+          "ci_hi": 5.119399033168437,
+          "crosses_zero": false
+        },
+        "I2CVB": {
+          "mean": 2.9837056882481394,
+          "ci_lo": -0.014337070530109124,
+          "ci_hi": 5.869990612831497,
+          "crosses_zero": true
+        },
+        "UCL": {
+          "mean": 3.299594125933915,
+          "ci_lo": 2.0091004069715814,
+          "ci_hi": 4.721902020349591,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 5.0137331526946,
+          "ci_lo": 2.835315264905044,
+          "ci_hi": 7.957311453230437,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 1.7975717821670183,
+          "ci_lo": 0.5789240244437398,
+          "ci_hi": 2.896858953251749,
+          "crosses_zero": false
+        }
+      }
+    },
+    "4_FedSemi-MT+Local-FT": {
+      "diff_macro_dice": {
+        "mean": 1.6020390297638518,
+        "ci_lo": 0.654892211860464,
+        "ci_hi": 2.5427204892014355,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "mean": 1.2317964314334189,
+        "ci_lo": -3.6394077217190612,
+        "ci_hi": 5.673805986067597,
+        "crosses_zero": true
+      },
+      "diff_macro_hd95": {
+        "mean": -1.147122053482158,
+        "ci_lo": -2.267534409966029,
+        "ci_hi": -0.33996302593096656,
+        "crosses_zero": false
+      },
+      "diff_per_site_dice": {
+        "RUNMC": {
+          "mean": 1.6149288734895522,
+          "ci_lo": 0.31412113182968787,
+          "ci_hi": 2.970872329588316,
+          "crosses_zero": false
+        },
+        "BMC": {
+          "mean": 0.20242028149676147,
+          "ci_lo": -0.7090139755704857,
+          "ci_hi": 1.0302248107558656,
+          "crosses_zero": true
+        },
+        "I2CVB": {
+          "mean": 1.047338986945531,
+          "ci_lo": -3.7252637037115197,
+          "ci_hi": 5.317462581264455,
+          "crosses_zero": true
+        },
+        "UCL": {
+          "mean": 1.785670956154076,
+          "ci_lo": 0.7818493862796299,
+          "ci_hi": 2.809765252016752,
+          "crosses_zero": false
+        },
+        "BIDMC": {
+          "mean": 4.057524214598894,
+          "ci_lo": 2.032511532320929,
+          "ci_hi": 7.094484218553653,
+          "crosses_zero": false
+        },
+        "HK": {
+          "mean": 0.9043508658982937,
+          "ci_lo": 0.017461491416501575,
+          "ci_hi": 1.7535493153943071,
+          "crosses_zero": false
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "ft_macro_dice": 81.749,
+    "semi_macro_dice": 83.077,
+    "csemi_macro_dice": 84.684,
+    "centralized_pooled_macro_dice": 88.598,
+    "gap_centralized_pooled_minus_ft": 6.849,
+    "gap_centralized_pooled_minus_fedsemi": 5.521,
+    "gap_csemi_minus_fedsemi": 1.607,
+    "rule1_ft_not_collapsed_stop": false,
+    "rule2_semi_recovers_within_2pp_stop": true,
+    "exceeds_centralized_pooled_by_3pp_flag": true,
+    "has_3pp_headroom_vs_csemi": false
+  },
+  "oof_records": {
+    "1_Local-Only(Lab)": [
+      {
+        "site": "RUNMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 78.6789972046361,
+        "hd95": 7.615773105863909,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 81.3407116590574,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 67.6712904581757,
+        "hd95": 13.92838827718412,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 82.14840664026326,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 85.93853885142428,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 84.1923076923077,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 88.97597807652137,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 83.5274464861505,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 86.75710247121927,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 83.80007543785985,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 68.56734829042139,
+        "hd95": 11.357816691600547,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 81.43843390252853,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 85.23023214569079,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 89.51424213628052,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 84.97054594368942,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 88.33464927517923,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 83.93798300772812,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 78.07282607824435,
+        "hd95": 8.817561746593917,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 64.68836513280958,
+        "hd95": 62.00806399170998,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 51.93426791632028,
+        "hd95": 10.344080432788601,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 81.42661782661783,
+        "hd95": 7.14142842854285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 76.25352297306155,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case03",
+        "test_fold": 0,
+        "dice": 76.52783930797933,
+        "hd95": 9.486832980505138,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case05",
+        "test_fold": 0,
+        "dice": 72.02008335881303,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 71.86540574903533,
+        "hd95": 25.9797995064312,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 68.95377893898083,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case16",
+        "test_fold": 0,
+        "dice": 69.91594676628532,
+        "hd95": 9.433981132056603,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 70.60535184810033,
+        "hd95": 6.4031242374328485,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case30",
+        "test_fold": 0,
+        "dice": 78.68356345753736,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case33",
+        "test_fold": 0,
+        "dice": 75.49069752573365,
+        "hd95": 11.40175425099138,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case34",
+        "test_fold": 0,
+        "dice": 73.1842538393951,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case36",
+        "test_fold": 0,
+        "dice": 77.23612708738249,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 87.54506222989691,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 89.59245174714788,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case10",
+        "test_fold": 0,
+        "dice": 82.16968667421669,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 86.38022415712776,
+        "hd95": 5.196152422706632,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case38",
+        "test_fold": 0,
+        "dice": 79.76272129020299,
+        "hd95": 8.306623862918075,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case46",
+        "test_fold": 0,
+        "dice": 81.6198615294,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case47",
+        "test_fold": 0,
+        "dice": 84.48042792563629,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case48",
+        "test_fold": 0,
+        "dice": 84.99380728263561,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 88.46225679931476,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 84.69061919215838,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 85.37124158873448,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 82.73156185936105,
+        "hd95": 7.918105118107494,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 81.29691937950622,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 76.9759285446077,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 81.91376843153114,
+        "hd95": 5.656854249492381,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 71.93523899845988,
+        "hd95": 14.317821063276353,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 90.84670189834742,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 83.76459812228074,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 85.71544097430008,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 88.66260832396881,
+        "hd95": 4.358898943540674,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 86.50505965866184,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 83.95973806767469,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 77.28781773486403,
+        "hd95": 7.892906692909764,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 88.112786937923,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 85.46229690727691,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 72.00779064195508,
+        "hd95": 5.196152422706632,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 76.38968101332979,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 89.26520362484987,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 25.872544712223664,
+        "hd95": 12.727922061357855,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case09",
+        "test_fold": 1,
+        "dice": 55.493433691615024,
+        "hd95": 15.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 81.85007225879767,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case15",
+        "test_fold": 1,
+        "dice": 87.86105419851387,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case17",
+        "test_fold": 1,
+        "dice": 57.212419464499625,
+        "hd95": 13.601470508735444,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case18",
+        "test_fold": 1,
+        "dice": 39.69077334014021,
+        "hd95": 13.416407864998739,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case26",
+        "test_fold": 1,
+        "dice": 79.49145767071623,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case27",
+        "test_fold": 1,
+        "dice": 79.8949389719028,
+        "hd95": 5.196152422706632,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case29",
+        "test_fold": 1,
+        "dice": 77.97251330862277,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case37",
+        "test_fold": 1,
+        "dice": 75.15720425243158,
+        "hd95": 64.20280367709809,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 77.39877672298968,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 79.08905266867764,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case06",
+        "test_fold": 1,
+        "dice": 62.05238080614566,
+        "hd95": 14.628738838327793,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case12",
+        "test_fold": 1,
+        "dice": 88.28304405874499,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case39",
+        "test_fold": 1,
+        "dice": 85.69853520239408,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case40",
+        "test_fold": 1,
+        "dice": 74.25386169291757,
+        "hd95": 7.810249675906654,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case43",
+        "test_fold": 1,
+        "dice": 83.0080948916537,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case49",
+        "test_fold": 1,
+        "dice": 84.09716125256072,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 47.19656652360515,
+        "hd95": 9.643650760992955,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 78.66048547323562,
+        "hd95": 6.48074069840786,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 75.96693746648725,
+        "hd95": 11.661903789690601,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 71.90256663848523,
+        "hd95": 8.366600265340756,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 89.04170253419647,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 72.02483382258663,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 86.50165804483353,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 84.71090106116525,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 87.13992291307434,
+        "hd95": 5.477225575051661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 87.19040295293756,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 80.6829268292683,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 76.75931289229045,
+        "hd95": 6.324555320336759,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 78.36803785407768,
+        "hd95": 6.557438524302,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 69.73253669440172,
+        "hd95": 7.3484692283495345,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 84.67876797713521,
+        "hd95": 35.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 80.06400996142865,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 74.14366599584997,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 73.36458500561888,
+        "hd95": 8.06225774829855,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 81.86603891135186,
+        "hd95": 7.14142842854285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 79.85682721508708,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 78.31230821684282,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 73.48045345523872,
+        "hd95": 8.48528137423857,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 53.45056867891513,
+        "hd95": 8.06225774829855,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 61.6333956553453,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case12",
+        "test_fold": 2,
+        "dice": 78.34061741241761,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 77.40031187346848,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case28",
+        "test_fold": 2,
+        "dice": 77.09044674808001,
+        "hd95": 6.4031242374328485,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case31",
+        "test_fold": 2,
+        "dice": 80.98161622249968,
+        "hd95": 5.744562646538029,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case32",
+        "test_fold": 2,
+        "dice": 80.36307665750823,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case35",
+        "test_fold": 2,
+        "dice": 81.87630480167014,
+        "hd95": 4.944438717061385,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 85.15645961899651,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case05",
+        "test_fold": 2,
+        "dice": 78.34063673635232,
+        "hd95": 7.681145747868608,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 52.00782294866022,
+        "hd95": 9.486832980505138,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case08",
+        "test_fold": 2,
+        "dice": 86.28023570252613,
+        "hd95": 4.2891439896877985,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case41",
+        "test_fold": 2,
+        "dice": 80.14926819811961,
+        "hd95": 4.358898943540674,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case42",
+        "test_fold": 2,
+        "dice": 56.59510055296407,
+        "hd95": 13.30413469565007,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case44",
+        "test_fold": 2,
+        "dice": 86.4871641292084,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case45",
+        "test_fold": 2,
+        "dice": 78.3862232871642,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      }
+    ],
+    "2_FedAvg-LoRA(Lab)": [
+      {
+        "site": "RUNMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 84.08560556688461,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 91.06422454619513,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 80.09219245174302,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 84.6148035873446,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 89.80693591094887,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 83.05450620615218,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 91.61086901024288,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 88.70297782718072,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 84.21633428516172,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 87.29507909473847,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 76.93785057213373,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 82.58780625461281,
+        "hd95": 51.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 83.30232670516321,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 86.92838372943194,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 79.90599490113686,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 87.14998756724302,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 86.55822451980926,
+        "hd95": 5.196152422706632,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 80.40596834052867,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 86.67865044247787,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 71.3173227758273,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 72.67010013571193,
+        "hd95": 13.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 82.60654159895233,
+        "hd95": 7.14142842854285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case03",
+        "test_fold": 0,
+        "dice": 62.367840216908235,
+        "hd95": 20.40832795551664,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case05",
+        "test_fold": 0,
+        "dice": 74.596274757293,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 74.5297355466847,
+        "hd95": 8.54400374531753,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 69.52960299292123,
+        "hd95": 58.077534382926416,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case16",
+        "test_fold": 0,
+        "dice": 84.08118546447218,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 83.07505417295948,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case30",
+        "test_fold": 0,
+        "dice": 86.45649383859731,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case33",
+        "test_fold": 0,
+        "dice": 80.75357228386684,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case34",
+        "test_fold": 0,
+        "dice": 82.25546842756913,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case36",
+        "test_fold": 0,
+        "dice": 81.11769885529792,
+        "hd95": 33.227965224984914,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 88.75559903207538,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 80.28394185728123,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case10",
+        "test_fold": 0,
+        "dice": 85.2799692130075,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 88.08950431466988,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case38",
+        "test_fold": 0,
+        "dice": 87.2546975278608,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case46",
+        "test_fold": 0,
+        "dice": 82.26574334559619,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case47",
+        "test_fold": 0,
+        "dice": 88.33826871427587,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case48",
+        "test_fold": 0,
+        "dice": 90.77246950513201,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 89.21266125814603,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 86.72045195632333,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 89.59119754479056,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 87.76758084583727,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 84.45891110277242,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 83.64080563384428,
+        "hd95": 5.744562646538029,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 81.51353370585397,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 83.22097486992301,
+        "hd95": 9.899494936611665,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 90.53471280192748,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 84.84571746219247,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 84.3148212478666,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 88.95255516453963,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 87.12950775291493,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 83.5831391307903,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 86.07497207922134,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 88.13989699365193,
+        "hd95": 15.646080544361462,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 87.628826481744,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 83.39927650915668,
+        "hd95": 3.471174098153963,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 77.69964841788047,
+        "hd95": 6.4031242374328485,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 89.25994294344689,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 68.85843471775509,
+        "hd95": 19.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case09",
+        "test_fold": 1,
+        "dice": 70.27361169811469,
+        "hd95": 9.695359714832659,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 69.40043719553272,
+        "hd95": 12.529964086141668,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case15",
+        "test_fold": 1,
+        "dice": 78.51854260490676,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case17",
+        "test_fold": 1,
+        "dice": 75.50107009513692,
+        "hd95": 8.602325267042627,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case18",
+        "test_fold": 1,
+        "dice": 81.2896274948151,
+        "hd95": 6.6332495807108,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case26",
+        "test_fold": 1,
+        "dice": 82.83644267342872,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case27",
+        "test_fold": 1,
+        "dice": 87.38893631346711,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case29",
+        "test_fold": 1,
+        "dice": 81.80802132141169,
+        "hd95": 10.404305261287586,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case37",
+        "test_fold": 1,
+        "dice": 80.3649866413078,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 78.33521725369626,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 84.26860025220681,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case06",
+        "test_fold": 1,
+        "dice": 75.4323649326531,
+        "hd95": 10.770329614269007,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case12",
+        "test_fold": 1,
+        "dice": 86.69417267178419,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case39",
+        "test_fold": 1,
+        "dice": 88.8477346813436,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case40",
+        "test_fold": 1,
+        "dice": 73.85608384458078,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case43",
+        "test_fold": 1,
+        "dice": 79.82276018588566,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case49",
+        "test_fold": 1,
+        "dice": 84.5093035237171,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 40.8866092690969,
+        "hd95": 12.120161562745396,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 78.32842990093066,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 87.50505832976842,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 83.77464788732394,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 89.86200163061531,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 78.40545482248972,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 85.01383129622887,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 87.09458410924891,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 87.95180722891567,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 84.11982175740452,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 83.74325812554711,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 86.68809293320426,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 71.07755772273065,
+        "hd95": 12.041594578792296,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 75.39328248801621,
+        "hd95": 6.782329983125268,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 83.67115520907159,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 86.11534698410739,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 84.46552454016881,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 79.89967384924452,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 85.3176425281057,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 74.17191601473584,
+        "hd95": 9.38083151964686,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 68.2399675203197,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 70.79369476208201,
+        "hd95": 10.198039027185569,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 65.15257778109378,
+        "hd95": 10.04987562112089,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 55.09061307283743,
+        "hd95": 24.372115213907882,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case12",
+        "test_fold": 2,
+        "dice": 64.27422966514203,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 67.29393522923495,
+        "hd95": 59.19797207038096,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case28",
+        "test_fold": 2,
+        "dice": 83.52640319507697,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case31",
+        "test_fold": 2,
+        "dice": 85.86990300790004,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case32",
+        "test_fold": 2,
+        "dice": 84.13806949364003,
+        "hd95": 16.1245154965971,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case35",
+        "test_fold": 2,
+        "dice": 86.17728765047563,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 78.55839335619639,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case05",
+        "test_fold": 2,
+        "dice": 75.67784538123522,
+        "hd95": 8.246211251235321,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 29.03765011359948,
+        "hd95": 13.92838827718412,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case08",
+        "test_fold": 2,
+        "dice": 79.7561418609977,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case41",
+        "test_fold": 2,
+        "dice": 86.74578388507183,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case42",
+        "test_fold": 2,
+        "dice": 87.98397549192883,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case44",
+        "test_fold": 2,
+        "dice": 85.87679526511552,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case45",
+        "test_fold": 2,
+        "dice": 80.71672354948805,
+        "hd95": 4.152989390993067,
+        "empty_status": "ok"
+      }
+    ],
+    "3_FedAvg-LoRA+Local-FT(Lab)": [
+      {
+        "site": "RUNMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 85.19755813573893,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 91.20159295811374,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 79.6003616429577,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 84.32751029683284,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 89.48109028368917,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 83.024088791871,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 92.07695205196285,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 88.80920070051478,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 82.69417067412276,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 87.56032671442607,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 72.95188817359565,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 82.75000190506671,
+        "hd95": 51.54609587543949,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 85.70208612907162,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 90.85267772060224,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 82.06593254380498,
+        "hd95": 5.2434055188136,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 87.39007605052059,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 87.02556864552429,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 74.9857433461856,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 83.8993624040353,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 62.06082327518052,
+        "hd95": 8.06225774829855,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 85.68134148885936,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 76.49396031786033,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case03",
+        "test_fold": 0,
+        "dice": 79.325107279906,
+        "hd95": 6.782329983125268,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case05",
+        "test_fold": 0,
+        "dice": 69.84056166422636,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 83.74178606054078,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 73.76437100292041,
+        "hd95": 6.324555320336759,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case16",
+        "test_fold": 0,
+        "dice": 74.2177574930598,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 82.556443324603,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case30",
+        "test_fold": 0,
+        "dice": 85.43916823377671,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case33",
+        "test_fold": 0,
+        "dice": 83.61606945121142,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case34",
+        "test_fold": 0,
+        "dice": 81.98648910263594,
+        "hd95": 59.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case36",
+        "test_fold": 0,
+        "dice": 82.93000106399329,
+        "hd95": 28.64959584120111,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 88.98377713778682,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 87.19016871485107,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case10",
+        "test_fold": 0,
+        "dice": 84.14499527621699,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 87.04164152923904,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case38",
+        "test_fold": 0,
+        "dice": 87.22147313572685,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case46",
+        "test_fold": 0,
+        "dice": 83.14630689386915,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case47",
+        "test_fold": 0,
+        "dice": 85.97779082803908,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case48",
+        "test_fold": 0,
+        "dice": 89.39076445479239,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 89.73696214079368,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 86.64511975789593,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 89.31384697772603,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 87.57717903446547,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 84.68216481515687,
+        "hd95": 5.454210383072372,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 82.36027425722003,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 80.89635505134719,
+        "hd95": 6.4031242374328485,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 83.32859725935164,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 91.39050679520653,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 84.46134246357194,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 85.89625809639243,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 89.61439747673089,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 86.69954498192328,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 84.81230686097368,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 86.73150809435845,
+        "hd95": 5.656854249492381,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 87.59099099955782,
+        "hd95": 18.610476508098845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 88.80938865493525,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 82.30760315252665,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 78.350025103718,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 90.72626416225825,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 69.01767298904032,
+        "hd95": 6.4031242374328485,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case09",
+        "test_fold": 1,
+        "dice": 54.06918346553232,
+        "hd95": 14.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 77.90111893770194,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case15",
+        "test_fold": 1,
+        "dice": 84.76282947639916,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case17",
+        "test_fold": 1,
+        "dice": 72.79633371896149,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case18",
+        "test_fold": 1,
+        "dice": 79.43525054970489,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case26",
+        "test_fold": 1,
+        "dice": 84.33020948180815,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case27",
+        "test_fold": 1,
+        "dice": 88.89069824247147,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case29",
+        "test_fold": 1,
+        "dice": 82.37466531252885,
+        "hd95": 9.433981132056603,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case37",
+        "test_fold": 1,
+        "dice": 79.30987390176173,
+        "hd95": 8.94427190999916,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 77.93936947057998,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 82.80320282083302,
+        "hd95": 38.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case06",
+        "test_fold": 1,
+        "dice": 79.88698246847026,
+        "hd95": 9.273618495495704,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case12",
+        "test_fold": 1,
+        "dice": 87.91317293673875,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case39",
+        "test_fold": 1,
+        "dice": 88.600008971426,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case40",
+        "test_fold": 1,
+        "dice": 79.86385017676103,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case43",
+        "test_fold": 1,
+        "dice": 82.33634418375655,
+        "hd95": 7.54983443527075,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case49",
+        "test_fold": 1,
+        "dice": 84.8462333259807,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 60.39394177195323,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 83.17258272641777,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 87.23341587668678,
+        "hd95": 3.4641016151377544,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 81.45039566556444,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 92.32474449402619,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 76.85446600370443,
+        "hd95": 10.344080432788601,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 87.363903555544,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 87.0750666068502,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 87.84212806403849,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 87.69011406844106,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 72.31217086972165,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 87.65603774646529,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 68.1990648680604,
+        "hd95": 12.165525060596439,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 68.32137808721916,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 85.11533532678342,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 85.5261648581064,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 81.92914389283793,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 76.086744501389,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 85.83332371576627,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 71.77342544771615,
+        "hd95": 10.488088481701515,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 78.96811318095442,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 73.80785694817791,
+        "hd95": 6.324555320336759,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 58.154071994902445,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 64.36691833723857,
+        "hd95": 7.483314773547883,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case12",
+        "test_fold": 2,
+        "dice": 73.48419883154573,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 74.7535870771995,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case28",
+        "test_fold": 2,
+        "dice": 84.70924652838984,
+        "hd95": 68.42002610908628,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case31",
+        "test_fold": 2,
+        "dice": 86.82997777487253,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case32",
+        "test_fold": 2,
+        "dice": 83.83491703304496,
+        "hd95": 17.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case35",
+        "test_fold": 2,
+        "dice": 86.02079002079002,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 85.24007258578692,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case05",
+        "test_fold": 2,
+        "dice": 78.90643957339127,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 41.52067352666043,
+        "hd95": 12.36931687685298,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case08",
+        "test_fold": 2,
+        "dice": 83.17186167474665,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case41",
+        "test_fold": 2,
+        "dice": 86.70027305187986,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case42",
+        "test_fold": 2,
+        "dice": 87.7946465184459,
+        "hd95": 4.58257569495584,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case44",
+        "test_fold": 2,
+        "dice": 85.74462936574086,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case45",
+        "test_fold": 2,
+        "dice": 79.77606717984605,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      }
+    ],
+    "4_FedSemi-MT+Local-FT": [
+      {
+        "site": "RUNMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 85.51659409139027,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 87.98549368273281,
+        "hd95": 5.656854249492381,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 81.89082462253194,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 83.41624095963215,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 90.60257313604217,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 84.82148325065833,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 92.62150234830516,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 90.23491123347678,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 80.07233834290284,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 87.44025549722845,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 76.66700818717808,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 88.00137960226694,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 85.60821286402681,
+        "hd95": 5.477225575051661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 90.40661776739618,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 84.54347093363609,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 87.33240983525454,
+        "hd95": 7.681145747868608,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 88.98170172119941,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 82.93838124172315,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 87.1254113345521,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 73.93547538272139,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 84.42129135607559,
+        "hd95": 9.575882575557529,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 79.8861835195264,
+        "hd95": 5.916079783099616,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case03",
+        "test_fold": 0,
+        "dice": 67.63723898007468,
+        "hd95": 15.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case05",
+        "test_fold": 0,
+        "dice": 72.88629300423247,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 79.55974471799833,
+        "hd95": 7.9118055118081765,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 79.38014473824873,
+        "hd95": 6.782329983125268,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case16",
+        "test_fold": 0,
+        "dice": 79.68198747308396,
+        "hd95": 7.810249675906654,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 81.8852356544568,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case30",
+        "test_fold": 0,
+        "dice": 81.99433596661201,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case33",
+        "test_fold": 0,
+        "dice": 82.42503361066188,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case34",
+        "test_fold": 0,
+        "dice": 87.48433833747181,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case36",
+        "test_fold": 0,
+        "dice": 85.6867581316479,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 89.89813907320021,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 85.37536315279786,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case10",
+        "test_fold": 0,
+        "dice": 85.6778827286265,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 89.34613226043922,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case38",
+        "test_fold": 0,
+        "dice": 88.9961232639091,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case46",
+        "test_fold": 0,
+        "dice": 85.3859639201493,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case47",
+        "test_fold": 0,
+        "dice": 87.72154186185519,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case48",
+        "test_fold": 0,
+        "dice": 91.73944687045123,
+        "hd95": 2.8284271247461903,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 89.63679765213452,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 88.49208767546266,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 89.35154521937991,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 89.38638158820156,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 85.70514704611075,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 84.36316384013939,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 82.34614273331407,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 82.77111177922941,
+        "hd95": 10.04987562112089,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 92.1044041239357,
+        "hd95": 3.4641016151377544,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 85.82336729791915,
+        "hd95": 5.744562646538029,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 86.78207691031344,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 90.8876629889669,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 86.02186186654706,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 85.92057761732852,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 86.13278178219467,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 88.67447759391231,
+        "hd95": 16.401219466856727,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 89.01981230448384,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 83.51660573033239,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 80.56582792417699,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 89.88785402014827,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 75.35380290552231,
+        "hd95": 13.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case09",
+        "test_fold": 1,
+        "dice": 75.17940042642925,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 76.20346695121705,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case15",
+        "test_fold": 1,
+        "dice": 84.5161499850246,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case17",
+        "test_fold": 1,
+        "dice": 82.10102601124456,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case18",
+        "test_fold": 1,
+        "dice": 83.19249737638688,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case26",
+        "test_fold": 1,
+        "dice": 86.5921021031324,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case27",
+        "test_fold": 1,
+        "dice": 90.41830445964963,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case29",
+        "test_fold": 1,
+        "dice": 83.66134157985492,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case37",
+        "test_fold": 1,
+        "dice": 81.49658923303835,
+        "hd95": 7.810249675906654,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 80.16516440908404,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 84.99653649666638,
+        "hd95": 38.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case06",
+        "test_fold": 1,
+        "dice": 84.9575627521334,
+        "hd95": 7.483314773547883,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case12",
+        "test_fold": 1,
+        "dice": 88.09517178268048,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case39",
+        "test_fold": 1,
+        "dice": 90.07268970876731,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case40",
+        "test_fold": 1,
+        "dice": 80.30526537616281,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case43",
+        "test_fold": 1,
+        "dice": 81.49649907037463,
+        "hd95": 7.280109889280518,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case49",
+        "test_fold": 1,
+        "dice": 84.39087202231919,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 51.53463648834019,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 76.333021515435,
+        "hd95": 7.211102550927978,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 87.44259811579795,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 87.2816345131399,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 87.57750360117743,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 80.86934447677257,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 83.6370808678501,
+        "hd95": 6.324555320336759,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 89.21253376339405,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 88.33934893953456,
+        "hd95": 4.58257569495584,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 83.80963176015528,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 85.29411764705883,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 88.01739523501493,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 74.49669616291202,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 80.05727775842719,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 86.52021573953782,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 85.77194488878816,
+        "hd95": 5.196152422706632,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 84.24501929784557,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 79.56246646192652,
+        "hd95": 6.324555320336759,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 85.27042836573074,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 77.68662657692101,
+        "hd95": 7.14142842854285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 76.10902972518228,
+        "hd95": 7.280109889280518,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 74.74935671615468,
+        "hd95": 8.06225774829855,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 68.37127647525202,
+        "hd95": 8.893641940346987,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 60.864894234450055,
+        "hd95": 20.024984394500787,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case12",
+        "test_fold": 2,
+        "dice": 70.87129459561372,
+        "hd95": 7.280109889280518,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 69.62048897532769,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case28",
+        "test_fold": 2,
+        "dice": 86.76858958488074,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case31",
+        "test_fold": 2,
+        "dice": 87.56545295609351,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case32",
+        "test_fold": 2,
+        "dice": 88.29963539940339,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case35",
+        "test_fold": 2,
+        "dice": 88.31960350947693,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 86.8445547626435,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case05",
+        "test_fold": 2,
+        "dice": 76.81702122564559,
+        "hd95": 7.810249675906654,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 41.43366289386958,
+        "hd95": 12.041594578792296,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case08",
+        "test_fold": 2,
+        "dice": 82.71600151974505,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case41",
+        "test_fold": 2,
+        "dice": 86.95251267865376,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case42",
+        "test_fold": 2,
+        "dice": 86.80183351773886,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case44",
+        "test_fold": 2,
+        "dice": 86.9422323347238,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case45",
+        "test_fold": 2,
+        "dice": 81.33103670193637,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      }
+    ],
+    "5_Centralized-Semi": [
+      {
+        "site": "RUNMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 86.73067741764362,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 91.56874206357205,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 85.92280283674943,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 86.77763551002988,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 90.77875640187193,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 88.04186012233768,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 92.81303201255132,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 90.79101975591033,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 85.2587134128201,
+        "hd95": 5.477225575051661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 87.96103493742389,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 74.55087456074546,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 90.17892145332517,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 85.78132178250311,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 90.65132432695987,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 86.61995139342014,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 91.64889203988355,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 83.82511268042553,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 87.03699645739746,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 86.8973885071742,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 79.15956343696726,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 88.36044097899305,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 81.91975188990115,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case03",
+        "test_fold": 0,
+        "dice": 77.59538814793102,
+        "hd95": 8.209696163617577,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case05",
+        "test_fold": 0,
+        "dice": 53.97678220458845,
+        "hd95": 11.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 87.09066471163246,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 81.7299136933891,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case16",
+        "test_fold": 0,
+        "dice": 76.30413471635094,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 81.21173928700036,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case30",
+        "test_fold": 0,
+        "dice": 86.1941810519491,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case33",
+        "test_fold": 0,
+        "dice": 87.288086781223,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case34",
+        "test_fold": 0,
+        "dice": 91.28905489167173,
+        "hd95": 2.8284271247461903,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case36",
+        "test_fold": 0,
+        "dice": 86.15856914041645,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 90.79509242040098,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 90.72875951450318,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case10",
+        "test_fold": 0,
+        "dice": 89.77885250442083,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 91.3880252401596,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case38",
+        "test_fold": 0,
+        "dice": 90.6296186816435,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case46",
+        "test_fold": 0,
+        "dice": 88.4258328504358,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case47",
+        "test_fold": 0,
+        "dice": 89.25851254480287,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case48",
+        "test_fold": 0,
+        "dice": 93.08441293897172,
+        "hd95": 2.23606797749979,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 90.62576259369008,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 90.10471379344953,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 89.46059226645772,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 89.5058600278176,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 89.43832526043394,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 86.84212378666403,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 81.08056418838154,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 78.48796783360542,
+        "hd95": 17.146428199482248,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 92.54414211345463,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 86.89223431211805,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 85.38084155183095,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 89.18443158725844,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 85.32309461395285,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 85.84211946964182,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 80.07719227319242,
+        "hd95": 7.3484692283495345,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 85.97612590921763,
+        "hd95": 20.808652046684813,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 88.68844072269043,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 81.59475231077225,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 80.76002413186899,
+        "hd95": 5.196152422706632,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 87.92122726880979,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 77.21446547385113,
+        "hd95": 6.877147593772872,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case09",
+        "test_fold": 1,
+        "dice": 50.51497903614034,
+        "hd95": 16.97056274847714,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 85.39946961491054,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case15",
+        "test_fold": 1,
+        "dice": 88.82224804554902,
+        "hd95": 2.8284271247461903,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case17",
+        "test_fold": 1,
+        "dice": 67.9768851303735,
+        "hd95": 7.3484692283495345,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case18",
+        "test_fold": 1,
+        "dice": 73.94671863018903,
+        "hd95": 7.3484692283495345,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case26",
+        "test_fold": 1,
+        "dice": 91.46594221447859,
+        "hd95": 3.3166247903554,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case27",
+        "test_fold": 1,
+        "dice": 91.58404988673179,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case29",
+        "test_fold": 1,
+        "dice": 84.60522496371553,
+        "hd95": 5.656854249492381,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case37",
+        "test_fold": 1,
+        "dice": 83.0024081057749,
+        "hd95": 5.916079783099616,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 85.33026294146674,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 87.4292999926983,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case06",
+        "test_fold": 1,
+        "dice": 84.46491872385272,
+        "hd95": 7.54983443527075,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case12",
+        "test_fold": 1,
+        "dice": 89.89138051857043,
+        "hd95": 2.449489742783178,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case39",
+        "test_fold": 1,
+        "dice": 90.72201426522896,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case40",
+        "test_fold": 1,
+        "dice": 81.69982735686186,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case43",
+        "test_fold": 1,
+        "dice": 84.95174296473412,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case49",
+        "test_fold": 1,
+        "dice": 82.19947011540707,
+        "hd95": 8.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 66.62185376054971,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 68.68200534091059,
+        "hd95": 9.055385138137417,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 90.233860342556,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 89.51907295966579,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 91.65441664495258,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 88.37421246582399,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 81.63205063111783,
+        "hd95": 10.677078252031311,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 90.43547504105908,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 88.25179705492359,
+        "hd95": 4.58257569495584,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 82.16209919329003,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 89.26950061906727,
+        "hd95": 3.591406309431314,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 89.7896578444922,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 76.52281765562861,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 80.59230620529674,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 87.08433313580151,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 84.89900609169605,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 85.02378783277659,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 79.52801719589878,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 85.67807351077313,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 79.64608407847157,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 84.81437496772861,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 76.75072524034415,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 72.9543531686878,
+        "hd95": 12.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 73.99980732442438,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case12",
+        "test_fold": 2,
+        "dice": 79.81402877863262,
+        "hd95": 4.898979485566356,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 81.9437383494323,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case28",
+        "test_fold": 2,
+        "dice": 86.37603844274312,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case31",
+        "test_fold": 2,
+        "dice": 89.67796934532612,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case32",
+        "test_fold": 2,
+        "dice": 87.20866615603458,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case35",
+        "test_fold": 2,
+        "dice": 89.76804877500057,
+        "hd95": 2.8284271247461903,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 90.84388307410721,
+        "hd95": 2.8284271247461903,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case05",
+        "test_fold": 2,
+        "dice": 77.99394287722265,
+        "hd95": 7.0710678118654755,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 60.66650835114383,
+        "hd95": 9.433981132056603,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case08",
+        "test_fold": 2,
+        "dice": 86.05516376992091,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case41",
+        "test_fold": 2,
+        "dice": 88.04872192268232,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case42",
+        "test_fold": 2,
+        "dice": 86.83852677606131,
+        "hd95": 5.477225575051661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case44",
+        "test_fold": 2,
+        "dice": 85.29529991513942,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case45",
+        "test_fold": 2,
+        "dice": 81.70328444201002,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      }
+    ],
+    "5a_Centralized-Lab(Diag)": [
+      {
+        "site": "RUNMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 85.45142243692969,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 92.43284266447421,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 82.98945646246138,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 86.60754546820984,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 90.7849091135976,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 86.680330934606,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 93.57524898561417,
+        "hd95": 2.8284271247461903,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 90.64206507354619,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 86.06400583401117,
+        "hd95": 4.58257569495584,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 87.78483113141598,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 75.59299361205083,
+        "hd95": 10.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 88.94115751741914,
+        "hd95": 3.4641016151377544,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 87.33450418805728,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case12",
+        "test_fold": 0,
+        "dice": 91.13751298400976,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case15",
+        "test_fold": 0,
+        "dice": 86.1497028231798,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case17",
+        "test_fold": 0,
+        "dice": 90.35114068383382,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case23",
+        "test_fold": 0,
+        "dice": 87.45512720461994,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case24",
+        "test_fold": 0,
+        "dice": 85.75231580006346,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case27",
+        "test_fold": 0,
+        "dice": 87.63239413761228,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case28",
+        "test_fold": 0,
+        "dice": 75.41659217719399,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 88.33239532049986,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 87.02392504093638,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case03",
+        "test_fold": 0,
+        "dice": 79.94666451169745,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case05",
+        "test_fold": 0,
+        "dice": 65.41271047783461,
+        "hd95": 10.28346029723015,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case08",
+        "test_fold": 0,
+        "dice": 87.64095301267457,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 83.99432127954744,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case16",
+        "test_fold": 0,
+        "dice": 79.27793774644249,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case01",
+        "test_fold": 0,
+        "dice": 83.45927938984833,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case30",
+        "test_fold": 0,
+        "dice": 86.79439372508679,
+        "hd95": 4.358898943540674,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case33",
+        "test_fold": 0,
+        "dice": 88.82224545571269,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case34",
+        "test_fold": 0,
+        "dice": 90.43076163325776,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case36",
+        "test_fold": 0,
+        "dice": 86.5885517705181,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case00",
+        "test_fold": 0,
+        "dice": 89.82429474708171,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case09",
+        "test_fold": 0,
+        "dice": 90.03691788407784,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case10",
+        "test_fold": 0,
+        "dice": 87.94945627524812,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case11",
+        "test_fold": 0,
+        "dice": 90.498511525668,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case38",
+        "test_fold": 0,
+        "dice": 90.8760943932278,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case46",
+        "test_fold": 0,
+        "dice": 87.35447891251307,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case47",
+        "test_fold": 0,
+        "dice": 89.99601872571766,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case48",
+        "test_fold": 0,
+        "dice": 92.8674074523853,
+        "hd95": 2.23606797749979,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 89.74792531854231,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 89.80304163550237,
+        "hd95": 3.7416573867739413,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 89.06730847576607,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 90.44543549513729,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 88.3918435260371,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 85.67964799931539,
+        "hd95": 4.58257569495584,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 80.40242376341962,
+        "hd95": 6.557438524302,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 82.31328578270264,
+        "hd95": 16.492422502470642,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 92.63767164056567,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 86.82380099018923,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case01",
+        "test_fold": 1,
+        "dice": 86.78959038394211,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 89.87372368154588,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 82.67564966313763,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case04",
+        "test_fold": 1,
+        "dice": 86.43754291022172,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case05",
+        "test_fold": 1,
+        "dice": 83.74960066935422,
+        "hd95": 6.4031242374328485,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case11",
+        "test_fold": 1,
+        "dice": 84.38653224272399,
+        "hd95": 24.842502860632983,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 88.05337540613175,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case16",
+        "test_fold": 1,
+        "dice": 83.73649903104715,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case22",
+        "test_fold": 1,
+        "dice": 81.02454238996881,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case25",
+        "test_fold": 1,
+        "dice": 90.22668070719946,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 74.44543979552844,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case09",
+        "test_fold": 1,
+        "dice": 57.48231185379385,
+        "hd95": 14.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case13",
+        "test_fold": 1,
+        "dice": 84.72679433527594,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case15",
+        "test_fold": 1,
+        "dice": 86.22551204293991,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case17",
+        "test_fold": 1,
+        "dice": 75.00408507498089,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case18",
+        "test_fold": 1,
+        "dice": 79.23476728059829,
+        "hd95": 5.477225575051661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case26",
+        "test_fold": 1,
+        "dice": 87.97925765132526,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case27",
+        "test_fold": 1,
+        "dice": 90.53143621549313,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case29",
+        "test_fold": 1,
+        "dice": 83.19190114634509,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case37",
+        "test_fold": 1,
+        "dice": 78.05308047839138,
+        "hd95": 7.810249675906654,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case02",
+        "test_fold": 1,
+        "dice": 83.58128263374797,
+        "hd95": 6.082762530298219,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case03",
+        "test_fold": 1,
+        "dice": 88.2557959858756,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case06",
+        "test_fold": 1,
+        "dice": 78.84410940369189,
+        "hd95": 9.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case12",
+        "test_fold": 1,
+        "dice": 88.89079530042322,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case39",
+        "test_fold": 1,
+        "dice": 90.82279682575845,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case40",
+        "test_fold": 1,
+        "dice": 81.62381913369015,
+        "hd95": 6.164414002968976,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case43",
+        "test_fold": 1,
+        "dice": 83.83251260694936,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case49",
+        "test_fold": 1,
+        "dice": 84.22984447051445,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 74.40989913694499,
+        "hd95": 5.215053661149316,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 84.61720840436702,
+        "hd95": 4.242640687119285,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 91.42566536701136,
+        "hd95": 3.1622776601683795,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 90.5906842617879,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 93.18399086823143,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 85.26538156852389,
+        "hd95": 4.47213595499958,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 85.55576043046081,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 91.66721068387626,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 88.22801994704088,
+        "hd95": 4.69041575982343,
+        "empty_status": "ok"
+      },
+      {
+        "site": "RUNMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 86.09044392200249,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 88.01735456984643,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 89.90306031622728,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 70.81295843520782,
+        "hd95": 9.486832980505138,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 69.20455533339128,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case18",
+        "test_fold": 2,
+        "dice": 84.97741758473683,
+        "hd95": 5.385164807134504,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case19",
+        "test_fold": 2,
+        "dice": 83.42175488364269,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case20",
+        "test_fold": 2,
+        "dice": 85.65622504215104,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case21",
+        "test_fold": 2,
+        "dice": 81.57164185723366,
+        "hd95": 5.830951894845301,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case26",
+        "test_fold": 2,
+        "dice": 86.04526197744688,
+        "hd95": 7.615773105863909,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BMC",
+        "patient_id": "Case29",
+        "test_fold": 2,
+        "dice": 80.16560446861389,
+        "hd95": 7.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 83.13375994196741,
+        "hd95": 5.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case06",
+        "test_fold": 2,
+        "dice": 80.98508483923183,
+        "hd95": 5.0990195135927845,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 66.79058436422312,
+        "hd95": 6.708203932499369,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case10",
+        "test_fold": 2,
+        "dice": 70.66857926905327,
+        "hd95": 6.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case12",
+        "test_fold": 2,
+        "dice": 78.32662883251389,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "I2CVB",
+        "patient_id": "Case14",
+        "test_fold": 2,
+        "dice": 83.03141130158272,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case28",
+        "test_fold": 2,
+        "dice": 87.7460439984562,
+        "hd95": 8.660254037844387,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case31",
+        "test_fold": 2,
+        "dice": 90.00936621916952,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case32",
+        "test_fold": 2,
+        "dice": 80.84988640997263,
+        "hd95": 19.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "UCL",
+        "patient_id": "Case35",
+        "test_fold": 2,
+        "dice": 88.59679033801547,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case04",
+        "test_fold": 2,
+        "dice": 89.52163217051906,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case05",
+        "test_fold": 2,
+        "dice": 71.57181776903285,
+        "hd95": 8.660254037844387,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case07",
+        "test_fold": 2,
+        "dice": 50.86295934866692,
+        "hd95": 14.45683229480096,
+        "empty_status": "ok"
+      },
+      {
+        "site": "BIDMC",
+        "patient_id": "Case08",
+        "test_fold": 2,
+        "dice": 84.18151508297521,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case41",
+        "test_fold": 2,
+        "dice": 88.22756536591776,
+        "hd95": 3.0,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case42",
+        "test_fold": 2,
+        "dice": 89.09580687100727,
+        "hd95": 3.605551275463989,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case44",
+        "test_fold": 2,
+        "dice": 85.95923032958659,
+        "hd95": 4.123105625617661,
+        "empty_status": "ok"
+      },
+      {
+        "site": "HK",
+        "patient_id": "Case45",
+        "test_fold": 2,
+        "dice": 81.63677084804584,
+        "hd95": 4.0,
+        "empty_status": "ok"
+      }
+    ]
+  }
+}

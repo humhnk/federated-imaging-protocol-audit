@@ -1,0 +1,1815 @@
+{
+  "_provenance": {
+    "source_role": "Cross-test-set global group-disjoint re-split results (7 feature-based methods, 3 seeds)",
+    "cleaning_policy": "Legacy internal keys renamed per LEGACY_KEY_MAPPING.md; local filesystem path fields removed. Zero metric values altered."
+  },
+  "DINOv2-ViT-B14": {
+    "common_cls_seed42": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        4,
+        6
+      ]
+    ],
+    "n5_cls_seed42": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "runs": {
+      "BalSoft": {
+        "Official_Leaky": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                72.22,
+                0.44
+              ],
+              "pct_pooled_pool": 100.8,
+              "mean_cli_all": [
+                64.37,
+                2.62
+              ],
+              "mean_cli_common": [
+                64.37,
+                2.62
+              ],
+              "pct_pooled_common": 92.8,
+              "mean_cli_n5": [
+                72.15,
+                0.8
+              ],
+              "pct_pooled_n5": 104.1,
+              "c0_common": 73.99,
+              "c4_common": 64.86
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                70.33,
+                0.63
+              ],
+              "pct_pooled_pool": 98.2,
+              "mean_cli_all": [
+                67.14,
+                0.77
+              ],
+              "mean_cli_common": [
+                67.14,
+                0.77
+              ],
+              "pct_pooled_common": 96.8,
+              "mean_cli_n5": [
+                65.32,
+                0.28
+              ],
+              "pct_pooled_n5": 94.3,
+              "c0_common": 74.73,
+              "c4_common": 45.22
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                69.38,
+                0.32
+              ],
+              "pct_pooled_pool": 96.8,
+              "mean_cli_all": [
+                66.69,
+                0.59
+              ],
+              "mean_cli_common": [
+                66.69,
+                0.59
+              ],
+              "pct_pooled_common": 96.1,
+              "mean_cli_n5": [
+                64.27,
+                0.54
+              ],
+              "pct_pooled_n5": 92.7,
+              "c0_common": 73.29,
+              "c4_common": 42.97
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                73.15,
+                0.33
+              ],
+              "pct_pooled_pool": 102.1,
+              "mean_cli_all": [
+                69.79,
+                1.26
+              ],
+              "mean_cli_common": [
+                69.79,
+                1.26
+              ],
+              "pct_pooled_common": 100.6,
+              "mean_cli_n5": [
+                71.27,
+                0.26
+              ],
+              "pct_pooled_n5": 102.9,
+              "c0_common": 75.16,
+              "c4_common": 60.76
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                73.01,
+                0.7
+              ],
+              "pct_pooled_pool": 101.9,
+              "mean_cli_all": [
+                64.8,
+                1.11
+              ],
+              "mean_cli_common": [
+                64.8,
+                1.11
+              ],
+              "pct_pooled_common": 93.4,
+              "mean_cli_n5": [
+                71.28,
+                1.01
+              ],
+              "pct_pooled_n5": 102.9,
+              "c0_common": 73.63,
+              "c4_common": 58.14
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                73.36,
+                0.38
+              ],
+              "pct_pooled_pool": 102.4,
+              "mean_cli_all": [
+                69.05,
+                1.15
+              ],
+              "mean_cli_common": [
+                69.05,
+                1.15
+              ],
+              "pct_pooled_common": 99.5,
+              "mean_cli_n5": [
+                72.96,
+                0.36
+              ],
+              "pct_pooled_n5": 105.3,
+              "c0_common": 74.18,
+              "c4_common": 64.5
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                71.66,
+                0.99
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                69.37,
+                0.63
+              ],
+              "mean_cli_common": [
+                69.37,
+                0.63
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                69.3,
+                0.87
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 73.85,
+              "c4_common": 55.53
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -1.72,
+                "ci_lo": -3.62,
+                "ci_hi": 0.13
+              },
+              "diff_mean_cli_common": {
+                "mean": 0.06,
+                "ci_lo": -3.77,
+                "ci_hi": 3.41
+              },
+              "diff_mean_cli_n5": {
+                "mean": -3.65,
+                "ci_lo": -6.22,
+                "ci_hi": -1.2
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -1.48,
+                "ci_lo": -3.46,
+                "ci_hi": 0.49
+              },
+              "diff_mean_cli_common": {
+                "mean": -0.21,
+                "ci_lo": -4.12,
+                "ci_hi": 4.22
+              },
+              "diff_mean_cli_n5": {
+                "mean": -1.95,
+                "ci_lo": -4.48,
+                "ci_hi": 0.47
+              }
+            }
+          }
+        },
+        "Clean_GlobalDisjoint": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                51.09,
+                1.78
+              ],
+              "pct_pooled_pool": 94.9,
+              "mean_cli_all": [
+                47.82,
+                1.18
+              ],
+              "mean_cli_common": [
+                53.72,
+                0.87
+              ],
+              "pct_pooled_common": 92.4,
+              "mean_cli_n5": [
+                62.67,
+                0.67
+              ],
+              "pct_pooled_n5": 102.4,
+              "c0_common": 44.4,
+              "c4_common": 59.42
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                52.53,
+                3.18
+              ],
+              "pct_pooled_pool": 97.6,
+              "mean_cli_all": [
+                55.46,
+                2.02
+              ],
+              "mean_cli_common": [
+                56.48,
+                1.71
+              ],
+              "pct_pooled_common": 97.1,
+              "mean_cli_n5": [
+                55.48,
+                1.41
+              ],
+              "pct_pooled_n5": 90.6,
+              "c0_common": 49.06,
+              "c4_common": 40.77
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                53.32,
+                3.09
+              ],
+              "pct_pooled_pool": 99.1,
+              "mean_cli_all": [
+                57.12,
+                2.14
+              ],
+              "mean_cli_common": [
+                56.42,
+                1.46
+              ],
+              "pct_pooled_common": 97.0,
+              "mean_cli_n5": [
+                55.69,
+                2.46
+              ],
+              "pct_pooled_n5": 91.0,
+              "c0_common": 48.88,
+              "c4_common": 38.98
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                54.99,
+                3.43
+              ],
+              "pct_pooled_pool": 102.2,
+              "mean_cli_all": [
+                55.72,
+                3.92
+              ],
+              "mean_cli_common": [
+                59.78,
+                3.21
+              ],
+              "pct_pooled_common": 102.8,
+              "mean_cli_n5": [
+                62.14,
+                3.21
+              ],
+              "pct_pooled_n5": 101.5,
+              "c0_common": 48.37,
+              "c4_common": 54.85
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                54.53,
+                2.95
+              ],
+              "pct_pooled_pool": 101.3,
+              "mean_cli_all": [
+                51.43,
+                2.39
+              ],
+              "mean_cli_common": [
+                57.43,
+                2.79
+              ],
+              "pct_pooled_common": 98.8,
+              "mean_cli_n5": [
+                61.98,
+                2.81
+              ],
+              "pct_pooled_n5": 101.3,
+              "c0_common": 47.09,
+              "c4_common": 57.56
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                55.04,
+                2.55
+              ],
+              "pct_pooled_pool": 102.3,
+              "mean_cli_all": [
+                54.69,
+                1.21
+              ],
+              "mean_cli_common": [
+                58.46,
+                1.76
+              ],
+              "pct_pooled_common": 100.6,
+              "mean_cli_n5": [
+                63.79,
+                2.72
+              ],
+              "pct_pooled_n5": 104.2,
+              "c0_common": 48.53,
+              "c4_common": 59.38
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                53.83,
+                3.34
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                56.33,
+                1.59
+              ],
+              "mean_cli_common": [
+                58.13,
+                1.85
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                61.21,
+                2.67
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 47.91,
+              "c4_common": 54.61
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -1.2,
+                "ci_lo": -3.4,
+                "ci_hi": 1.05
+              },
+              "diff_mean_cli_common": {
+                "mean": -0.73,
+                "ci_lo": -4.24,
+                "ci_hi": 2.87
+              },
+              "diff_mean_cli_n5": {
+                "mean": -2.52,
+                "ci_lo": -5.36,
+                "ci_hi": 0.39
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -1.13,
+                "ci_lo": -3.1,
+                "ci_hi": 0.88
+              },
+              "diff_mean_cli_common": {
+                "mean": -1.48,
+                "ci_lo": -4.43,
+                "ci_hi": 1.61
+              },
+              "diff_mean_cli_n5": {
+                "mean": -0.89,
+                "ci_lo": -3.71,
+                "ci_hi": 1.89
+              }
+            }
+          }
+        }
+      },
+      "CE": {
+        "Official_Leaky": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                65.05,
+                0.11
+              ],
+              "pct_pooled_pool": 103.3,
+              "mean_cli_all": [
+                57.96,
+                0.45
+              ],
+              "mean_cli_common": [
+                57.96,
+                0.45
+              ],
+              "pct_pooled_common": 91.0,
+              "mean_cli_n5": [
+                67.4,
+                0.45
+              ],
+              "pct_pooled_n5": 105.4,
+              "c0_common": 64.6,
+              "c4_common": 65.07
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                63.31,
+                0.48
+              ],
+              "pct_pooled_pool": 100.6,
+              "mean_cli_all": [
+                63.87,
+                0.52
+              ],
+              "mean_cli_common": [
+                63.87,
+                0.52
+              ],
+              "pct_pooled_common": 100.3,
+              "mean_cli_n5": [
+                61.75,
+                0.85
+              ],
+              "pct_pooled_n5": 96.6,
+              "c0_common": 67.56,
+              "c4_common": 47.05
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                61.78,
+                0.24
+              ],
+              "pct_pooled_pool": 98.1,
+              "mean_cli_all": [
+                62.01,
+                0.46
+              ],
+              "mean_cli_common": [
+                62.01,
+                0.46
+              ],
+              "pct_pooled_common": 97.4,
+              "mean_cli_n5": [
+                60.66,
+                0.63
+              ],
+              "pct_pooled_n5": 94.9,
+              "c0_common": 65.58,
+              "c4_common": 45.48
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                64.95,
+                0.85
+              ],
+              "pct_pooled_pool": 103.2,
+              "mean_cli_all": [
+                62.77,
+                1.41
+              ],
+              "mean_cli_common": [
+                62.77,
+                1.41
+              ],
+              "pct_pooled_common": 98.6,
+              "mean_cli_n5": [
+                65.87,
+                0.6
+              ],
+              "pct_pooled_n5": 103.0,
+              "c0_common": 66.8,
+              "c4_common": 58.33
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                65.03,
+                0.18
+              ],
+              "pct_pooled_pool": 103.3,
+              "mean_cli_all": [
+                57.88,
+                3.0
+              ],
+              "mean_cli_common": [
+                57.88,
+                3.0
+              ],
+              "pct_pooled_common": 90.9,
+              "mean_cli_n5": [
+                64.8,
+                0.47
+              ],
+              "pct_pooled_n5": 101.3,
+              "c0_common": 65.57,
+              "c4_common": 55.38
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                66.54,
+                0.67
+              ],
+              "pct_pooled_pool": 105.7,
+              "mean_cli_all": [
+                63.73,
+                1.16
+              ],
+              "mean_cli_common": [
+                63.73,
+                1.16
+              ],
+              "pct_pooled_common": 100.1,
+              "mean_cli_n5": [
+                67.68,
+                0.96
+              ],
+              "pct_pooled_n5": 105.8,
+              "c0_common": 67.42,
+              "c4_common": 59.51
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                62.96,
+                0.73
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                63.69,
+                1.39
+              ],
+              "mean_cli_common": [
+                63.69,
+                1.39
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                63.96,
+                1.18
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 64.45,
+              "c4_common": 54.52
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -3.57,
+                "ci_lo": -5.61,
+                "ci_hi": -1.52
+              },
+              "diff_mean_cli_common": {
+                "mean": -0.45,
+                "ci_lo": -4.14,
+                "ci_hi": 3.53
+              },
+              "diff_mean_cli_n5": {
+                "mean": -3.7,
+                "ci_lo": -6.56,
+                "ci_hi": -0.95
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -1.99,
+                "ci_lo": -3.75,
+                "ci_hi": -0.18
+              },
+              "diff_mean_cli_common": {
+                "mean": 0.75,
+                "ci_lo": -2.58,
+                "ci_hi": 4.29
+              },
+              "diff_mean_cli_n5": {
+                "mean": -1.96,
+                "ci_lo": -4.38,
+                "ci_hi": 0.18
+              }
+            }
+          }
+        },
+        "Clean_GlobalDisjoint": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                45.41,
+                1.24
+              ],
+              "pct_pooled_pool": 95.0,
+              "mean_cli_all": [
+                41.85,
+                0.75
+              ],
+              "mean_cli_common": [
+                47.39,
+                0.91
+              ],
+              "pct_pooled_common": 93.4,
+              "mean_cli_n5": [
+                56.83,
+                0.92
+              ],
+              "pct_pooled_n5": 98.7,
+              "c0_common": 39.83,
+              "c4_common": 59.76
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                45.37,
+                1.48
+              ],
+              "pct_pooled_pool": 94.9,
+              "mean_cli_all": [
+                50.38,
+                1.4
+              ],
+              "mean_cli_common": [
+                49.13,
+                1.23
+              ],
+              "pct_pooled_common": 96.9,
+              "mean_cli_n5": [
+                53.07,
+                0.98
+              ],
+              "pct_pooled_n5": 92.2,
+              "c0_common": 42.5,
+              "c4_common": 46.79
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                44.84,
+                2.33
+              ],
+              "pct_pooled_pool": 93.8,
+              "mean_cli_all": [
+                50.11,
+                3.62
+              ],
+              "mean_cli_common": [
+                48.51,
+                5.29
+              ],
+              "pct_pooled_common": 95.6,
+              "mean_cli_n5": [
+                53.06,
+                1.95
+              ],
+              "pct_pooled_n5": 92.2,
+              "c0_common": 41.34,
+              "c4_common": 45.92
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                46.32,
+                2.5
+              ],
+              "pct_pooled_pool": 96.9,
+              "mean_cli_all": [
+                47.36,
+                2.07
+              ],
+              "mean_cli_common": [
+                49.74,
+                1.74
+              ],
+              "pct_pooled_common": 98.0,
+              "mean_cli_n5": [
+                57.5,
+                2.63
+              ],
+              "pct_pooled_n5": 99.9,
+              "c0_common": 41.32,
+              "c4_common": 55.97
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                45.42,
+                2.92
+              ],
+              "pct_pooled_pool": 95.0,
+              "mean_cli_all": [
+                42.87,
+                1.53
+              ],
+              "mean_cli_common": [
+                48.87,
+                1.61
+              ],
+              "pct_pooled_common": 96.3,
+              "mean_cli_n5": [
+                56.78,
+                2.6
+              ],
+              "pct_pooled_n5": 98.7,
+              "c0_common": 39.24,
+              "c4_common": 57.52
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                46.74,
+                2.99
+              ],
+              "pct_pooled_pool": 97.8,
+              "mean_cli_all": [
+                47.49,
+                2.36
+              ],
+              "mean_cli_common": [
+                51.84,
+                3.04
+              ],
+              "pct_pooled_common": 102.2,
+              "mean_cli_n5": [
+                58.37,
+                2.24
+              ],
+              "pct_pooled_n5": 101.4,
+              "c0_common": 41.21,
+              "c4_common": 60.2
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                47.78,
+                3.25
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                50.19,
+                3.28
+              ],
+              "mean_cli_common": [
+                50.73,
+                3.83
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                57.55,
+                2.8
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 42.92,
+              "c4_common": 54.65
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": 1.04,
+                "ci_lo": -1.0,
+                "ci_hi": 3.18
+              },
+              "diff_mean_cli_common": {
+                "mean": -1.2,
+                "ci_lo": -5.38,
+                "ci_hi": 2.86
+              },
+              "diff_mean_cli_n5": {
+                "mean": -0.87,
+                "ci_lo": -4.52,
+                "ci_hi": 2.72
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": 1.48,
+                "ci_lo": -0.54,
+                "ci_hi": 3.54
+              },
+              "diff_mean_cli_common": {
+                "mean": 0.39,
+                "ci_lo": -3.78,
+                "ci_hi": 4.07
+              },
+              "diff_mean_cli_n5": {
+                "mean": 0.07,
+                "ci_lo": -2.97,
+                "ci_hi": 3.13
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "CLIP-ViT-B16": {
+    "common_cls_seed42": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        4,
+        6
+      ]
+    ],
+    "n5_cls_seed42": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "runs": {
+      "BalSoft": {
+        "Official_Leaky": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                70.31,
+                0.51
+              ],
+              "pct_pooled_pool": 100.9,
+              "mean_cli_all": [
+                66.03,
+                2.56
+              ],
+              "mean_cli_common": [
+                66.03,
+                2.56
+              ],
+              "pct_pooled_common": 97.9,
+              "mean_cli_n5": [
+                71.61,
+                0.87
+              ],
+              "pct_pooled_n5": 101.3,
+              "c0_common": 71.25,
+              "c4_common": 60.91
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                67.52,
+                0.61
+              ],
+              "pct_pooled_pool": 96.9,
+              "mean_cli_all": [
+                61.08,
+                1.05
+              ],
+              "mean_cli_common": [
+                61.08,
+                1.05
+              ],
+              "pct_pooled_common": 90.6,
+              "mean_cli_n5": [
+                63.1,
+                1.3
+              ],
+              "pct_pooled_n5": 89.3,
+              "c0_common": 70.43,
+              "c4_common": 44.12
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                67.28,
+                0.89
+              ],
+              "pct_pooled_pool": 96.5,
+              "mean_cli_all": [
+                62.66,
+                0.2
+              ],
+              "mean_cli_common": [
+                62.66,
+                0.2
+              ],
+              "pct_pooled_common": 92.9,
+              "mean_cli_n5": [
+                62.07,
+                0.31
+              ],
+              "pct_pooled_n5": 87.8,
+              "c0_common": 70.86,
+              "c4_common": 43.72
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                70.81,
+                1.1
+              ],
+              "pct_pooled_pool": 101.6,
+              "mean_cli_all": [
+                63.89,
+                0.9
+              ],
+              "mean_cli_common": [
+                63.89,
+                0.9
+              ],
+              "pct_pooled_common": 94.7,
+              "mean_cli_n5": [
+                67.69,
+                1.2
+              ],
+              "pct_pooled_n5": 95.8,
+              "c0_common": 72.08,
+              "c4_common": 57.43
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                71.44,
+                0.81
+              ],
+              "pct_pooled_pool": 102.5,
+              "mean_cli_all": [
+                64.6,
+                0.39
+              ],
+              "mean_cli_common": [
+                64.6,
+                0.39
+              ],
+              "pct_pooled_common": 95.8,
+              "mean_cli_n5": [
+                71.35,
+                0.31
+              ],
+              "pct_pooled_n5": 101.0,
+              "c0_common": 70.92,
+              "c4_common": 64.2
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                71.39,
+                0.85
+              ],
+              "pct_pooled_pool": 102.4,
+              "mean_cli_all": [
+                65.79,
+                0.58
+              ],
+              "mean_cli_common": [
+                65.79,
+                0.58
+              ],
+              "pct_pooled_common": 97.6,
+              "mean_cli_n5": [
+                69.9,
+                0.47
+              ],
+              "pct_pooled_n5": 98.9,
+              "c0_common": 70.77,
+              "c4_common": 65.01
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                69.71,
+                0.37
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                67.43,
+                0.96
+              ],
+              "mean_cli_common": [
+                67.43,
+                0.96
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                70.67,
+                0.97
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 69.63,
+              "c4_common": 61.76
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -1.68,
+                "ci_lo": -3.94,
+                "ci_hi": 0.46
+              },
+              "diff_mean_cli_common": {
+                "mean": 0.74,
+                "ci_lo": -3.56,
+                "ci_hi": 4.55
+              },
+              "diff_mean_cli_n5": {
+                "mean": 0.74,
+                "ci_lo": -2.7,
+                "ci_hi": 4.26
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -1.11,
+                "ci_lo": -2.99,
+                "ci_hi": 0.85
+              },
+              "diff_mean_cli_common": {
+                "mean": 2.65,
+                "ci_lo": -1.63,
+                "ci_hi": 6.32
+              },
+              "diff_mean_cli_n5": {
+                "mean": 2.95,
+                "ci_lo": -0.3,
+                "ci_hi": 6.24
+              }
+            }
+          }
+        },
+        "Clean_GlobalDisjoint": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                53.41,
+                0.8
+              ],
+              "pct_pooled_pool": 97.4,
+              "mean_cli_all": [
+                48.96,
+                1.91
+              ],
+              "mean_cli_common": [
+                55.49,
+                2.31
+              ],
+              "pct_pooled_common": 96.6,
+              "mean_cli_n5": [
+                61.54,
+                2.24
+              ],
+              "pct_pooled_n5": 99.5,
+              "c0_common": 49.36,
+              "c4_common": 62.59
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                53.12,
+                0.5
+              ],
+              "pct_pooled_pool": 96.9,
+              "mean_cli_all": [
+                54.4,
+                4.02
+              ],
+              "mean_cli_common": [
+                56.77,
+                5.4
+              ],
+              "pct_pooled_common": 98.8,
+              "mean_cli_n5": [
+                57.72,
+                1.73
+              ],
+              "pct_pooled_n5": 93.3,
+              "c0_common": 49.82,
+              "c4_common": 47.99
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                53.17,
+                1.26
+              ],
+              "pct_pooled_pool": 97.0,
+              "mean_cli_all": [
+                52.59,
+                2.71
+              ],
+              "mean_cli_common": [
+                54.32,
+                4.43
+              ],
+              "pct_pooled_common": 94.6,
+              "mean_cli_n5": [
+                56.56,
+                0.95
+              ],
+              "pct_pooled_n5": 91.5,
+              "c0_common": 50.37,
+              "c4_common": 45.47
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                55.6,
+                0.83
+              ],
+              "pct_pooled_pool": 101.5,
+              "mean_cli_all": [
+                56.29,
+                0.69
+              ],
+              "mean_cli_common": [
+                57.45,
+                1.28
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                62.3,
+                0.88
+              ],
+              "pct_pooled_n5": 100.7,
+              "c0_common": 50.55,
+              "c4_common": 61.87
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                55.75,
+                1.69
+              ],
+              "pct_pooled_pool": 101.7,
+              "mean_cli_all": [
+                52.17,
+                1.86
+              ],
+              "mean_cli_common": [
+                57.74,
+                2.12
+              ],
+              "pct_pooled_common": 100.5,
+              "mean_cli_n5": [
+                62.67,
+                0.83
+              ],
+              "pct_pooled_n5": 101.3,
+              "c0_common": 49.6,
+              "c4_common": 63.63
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                56.32,
+                0.65
+              ],
+              "pct_pooled_pool": 102.8,
+              "mean_cli_all": [
+                56.95,
+                0.89
+              ],
+              "mean_cli_common": [
+                58.0,
+                2.09
+              ],
+              "pct_pooled_common": 101.0,
+              "mean_cli_n5": [
+                63.63,
+                1.78
+              ],
+              "pct_pooled_n5": 102.9,
+              "c0_common": 50.33,
+              "c4_common": 65.55
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                54.81,
+                0.43
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                55.16,
+                1.39
+              ],
+              "mean_cli_common": [
+                57.45,
+                3.36
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                61.85,
+                1.53
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 49.47,
+              "c4_common": 59.64
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -1.5,
+                "ci_lo": -3.93,
+                "ci_hi": 0.86
+              },
+              "diff_mean_cli_common": {
+                "mean": -0.32,
+                "ci_lo": -4.55,
+                "ci_hi": 4.33
+              },
+              "diff_mean_cli_n5": {
+                "mean": -1.72,
+                "ci_lo": -5.41,
+                "ci_hi": 1.94
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -0.79,
+                "ci_lo": -2.82,
+                "ci_hi": 1.29
+              },
+              "diff_mean_cli_common": {
+                "mean": 0.15,
+                "ci_lo": -3.55,
+                "ci_hi": 3.79
+              },
+              "diff_mean_cli_n5": {
+                "mean": -0.4,
+                "ci_lo": -3.89,
+                "ci_hi": 3.15
+              }
+            }
+          }
+        }
+      },
+      "CE": {
+        "Official_Leaky": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                62.6,
+                0.23
+              ],
+              "pct_pooled_pool": 101.6,
+              "mean_cli_all": [
+                56.36,
+                0.45
+              ],
+              "mean_cli_common": [
+                56.36,
+                0.45
+              ],
+              "pct_pooled_common": 91.3,
+              "mean_cli_n5": [
+                67.08,
+                0.47
+              ],
+              "pct_pooled_n5": 102.8,
+              "c0_common": 61.83,
+              "c4_common": 60.39
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                58.7,
+                0.54
+              ],
+              "pct_pooled_pool": 95.3,
+              "mean_cli_all": [
+                56.36,
+                2.19
+              ],
+              "mean_cli_common": [
+                56.36,
+                2.19
+              ],
+              "pct_pooled_common": 91.4,
+              "mean_cli_n5": [
+                58.97,
+                1.59
+              ],
+              "pct_pooled_n5": 90.4,
+              "c0_common": 61.98,
+              "c4_common": 42.63
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                58.11,
+                0.33
+              ],
+              "pct_pooled_pool": 94.3,
+              "mean_cli_all": [
+                59.37,
+                0.6
+              ],
+              "mean_cli_common": [
+                59.37,
+                0.6
+              ],
+              "pct_pooled_common": 96.2,
+              "mean_cli_n5": [
+                58.48,
+                1.37
+              ],
+              "pct_pooled_n5": 89.6,
+              "c0_common": 60.35,
+              "c4_common": 42.17
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                61.79,
+                0.83
+              ],
+              "pct_pooled_pool": 100.3,
+              "mean_cli_all": [
+                59.68,
+                0.51
+              ],
+              "mean_cli_common": [
+                59.68,
+                0.51
+              ],
+              "pct_pooled_common": 96.7,
+              "mean_cli_n5": [
+                63.54,
+                0.52
+              ],
+              "pct_pooled_n5": 97.4,
+              "c0_common": 61.96,
+              "c4_common": 56.08
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                62.21,
+                1.15
+              ],
+              "pct_pooled_pool": 100.9,
+              "mean_cli_all": [
+                57.56,
+                1.63
+              ],
+              "mean_cli_common": [
+                57.56,
+                1.63
+              ],
+              "pct_pooled_common": 93.3,
+              "mean_cli_n5": [
+                65.15,
+                1.15
+              ],
+              "pct_pooled_n5": 99.9,
+              "c0_common": 62.41,
+              "c4_common": 59.35
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                62.36,
+                1.27
+              ],
+              "pct_pooled_pool": 101.2,
+              "mean_cli_all": [
+                59.64,
+                1.53
+              ],
+              "mean_cli_common": [
+                59.64,
+                1.53
+              ],
+              "pct_pooled_common": 96.7,
+              "mean_cli_n5": [
+                63.82,
+                0.6
+              ],
+              "pct_pooled_n5": 97.8,
+              "c0_common": 62.29,
+              "c4_common": 60.05
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                61.63,
+                0.88
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                61.7,
+                2.56
+              ],
+              "mean_cli_common": [
+                61.7,
+                2.56
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                65.23,
+                1.08
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 60.02,
+              "c4_common": 56.74
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -0.74,
+                "ci_lo": -3.08,
+                "ci_hi": 1.56
+              },
+              "diff_mean_cli_common": {
+                "mean": 1.56,
+                "ci_lo": -2.34,
+                "ci_hi": 5.04
+              },
+              "diff_mean_cli_n5": {
+                "mean": 1.42,
+                "ci_lo": -1.98,
+                "ci_hi": 5.08
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -0.19,
+                "ci_lo": -2.51,
+                "ci_hi": 2.11
+              },
+              "diff_mean_cli_common": {
+                "mean": 1.35,
+                "ci_lo": -2.93,
+                "ci_hi": 4.93
+              },
+              "diff_mean_cli_n5": {
+                "mean": 1.64,
+                "ci_lo": -1.89,
+                "ci_hi": 5.07
+              }
+            }
+          }
+        },
+        "Clean_GlobalDisjoint": {
+          "summary": {
+            "1_Local-Only": {
+              "pool_bacc": [
+                48.33,
+                0.65
+              ],
+              "pct_pooled_pool": 103.6,
+              "mean_cli_all": [
+                43.15,
+                0.72
+              ],
+              "mean_cli_common": [
+                48.61,
+                0.93
+              ],
+              "pct_pooled_common": 97.2,
+              "mean_cli_n5": [
+                57.87,
+                1.84
+              ],
+              "pct_pooled_n5": 105.4,
+              "c0_common": 43.5,
+              "c4_common": 62.63
+            },
+            "2_FedAvg": {
+              "pool_bacc": [
+                45.7,
+                0.82
+              ],
+              "pct_pooled_pool": 97.9,
+              "mean_cli_all": [
+                45.3,
+                1.45
+              ],
+              "mean_cli_common": [
+                48.12,
+                1.62
+              ],
+              "pct_pooled_common": 96.2,
+              "mean_cli_n5": [
+                53.07,
+                0.46
+              ],
+              "pct_pooled_n5": 96.6,
+              "c0_common": 43.12,
+              "c4_common": 47.45
+            },
+            "3_FedProx": {
+              "pool_bacc": [
+                45.44,
+                0.9
+              ],
+              "pct_pooled_pool": 97.4,
+              "mean_cli_all": [
+                45.24,
+                1.6
+              ],
+              "mean_cli_common": [
+                47.56,
+                0.53
+              ],
+              "pct_pooled_common": 95.1,
+              "mean_cli_n5": [
+                52.73,
+                0.6
+              ],
+              "pct_pooled_n5": 96.0,
+              "c0_common": 42.42,
+              "c4_common": 46.0
+            },
+            "4_Ditto": {
+              "pool_bacc": [
+                48.27,
+                0.45
+              ],
+              "pct_pooled_pool": 103.4,
+              "mean_cli_all": [
+                48.52,
+                1.46
+              ],
+              "mean_cli_common": [
+                51.66,
+                1.81
+              ],
+              "pct_pooled_common": 103.3,
+              "mean_cli_n5": [
+                57.23,
+                2.14
+              ],
+              "pct_pooled_n5": 104.2,
+              "c0_common": 43.64,
+              "c4_common": 60.82
+            },
+            "5_FedRep": {
+              "pool_bacc": [
+                47.38,
+                0.79
+              ],
+              "pct_pooled_pool": 101.5,
+              "mean_cli_all": [
+                42.64,
+                1.11
+              ],
+              "mean_cli_common": [
+                47.98,
+                1.24
+              ],
+              "pct_pooled_common": 95.9,
+              "mean_cli_n5": [
+                56.66,
+                1.51
+              ],
+              "pct_pooled_n5": 103.2,
+              "c0_common": 43.14,
+              "c4_common": 62.17
+            },
+            "6_FedAvg+Local-FT": {
+              "pool_bacc": [
+                47.91,
+                1.01
+              ],
+              "pct_pooled_pool": 102.7,
+              "mean_cli_all": [
+                44.72,
+                1.83
+              ],
+              "mean_cli_common": [
+                49.04,
+                1.57
+              ],
+              "pct_pooled_common": 98.0,
+              "mean_cli_n5": [
+                58.01,
+                1.73
+              ],
+              "pct_pooled_n5": 105.6,
+              "c0_common": 42.93,
+              "c4_common": 64.68
+            },
+            "7_Centralized-Pooled": {
+              "pool_bacc": [
+                46.67,
+                1.18
+              ],
+              "pct_pooled_pool": 100.0,
+              "mean_cli_all": [
+                46.16,
+                1.38
+              ],
+              "mean_cli_common": [
+                50.02,
+                2.46
+              ],
+              "pct_pooled_common": 100.0,
+              "mean_cli_n5": [
+                54.92,
+                2.11
+              ],
+              "pct_pooled_n5": 100.0,
+              "c0_common": 42.58,
+              "c4_common": 58.67
+            }
+          },
+          "bootstrap": {
+            "Pooled_minus_LocalFT": {
+              "diff_pool": {
+                "mean": -1.3,
+                "ci_lo": -3.55,
+                "ci_hi": 0.94
+              },
+              "diff_mean_cli_common": {
+                "mean": 0.69,
+                "ci_lo": -4.37,
+                "ci_hi": 6.05
+              },
+              "diff_mean_cli_n5": {
+                "mean": -3.08,
+                "ci_lo": -6.31,
+                "ci_hi": 0.21
+              }
+            },
+            "Pooled_minus_Ditto": {
+              "diff_pool": {
+                "mean": -1.64,
+                "ci_lo": -3.74,
+                "ci_hi": 0.44
+              },
+              "diff_mean_cli_common": {
+                "mean": -1.46,
+                "ci_lo": -5.9,
+                "ci_hi": 3.26
+              },
+              "diff_mean_cli_n5": {
+                "mean": -2.32,
+                "ci_lo": -5.34,
+                "ci_hi": 0.62
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "elapsed_sec": 1027.0
+}

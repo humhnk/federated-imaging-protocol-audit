@@ -1,0 +1,492 @@
+{
+  "_provenance": {
+    "source_role": "Patch 3 single-seed (42) 2D slice vs 3D volumetric protocol pilot",
+    "cleaning_policy": "Legacy internal keys renamed per LEGACY_KEY_MAPPING.md; local filesystem path fields removed. Zero metric values altered."
+  },
+  "note": "Synthetic cross-modality protocol-pitfall pilot (1 seed=42, ResNet34-UNet). Contrast A compares 2D slice Dice ONLY across patient_disjoint vs slice_random_leaky (no 3D HD95 on slice-split); Contrast B compares 2D slice Dice vs 3D volumetric patient Dice/HD95 strictly on patient_disjoint OOF.",
+  "contrast_A_patient_disjoint_vs_slice_leaky": {
+    "patient_disjoint_2d": {
+      "1_Local-Only": {
+        "fg_only_sites": {
+          "RUNMC": 85.26,
+          "BMC": 81.42,
+          "I2CVB": 83.66,
+          "UCL": 79.11,
+          "BIDMC": 78.78,
+          "HK": 81.03
+        },
+        "all_slices_sites": {
+          "RUNMC": 84.76,
+          "BMC": 89.72,
+          "I2CVB": 87.79,
+          "UCL": 80.33,
+          "BIDMC": 81.5,
+          "HK": 80.56
+        },
+        "macro_2d_fg_dice": 81.54,
+        "macro_2d_all_dice": 84.11
+      },
+      "2_FedAvg": {
+        "fg_only_sites": {
+          "RUNMC": 79.02,
+          "BMC": 82.64,
+          "I2CVB": 81.98,
+          "UCL": 72.19,
+          "BIDMC": 67.9,
+          "HK": 74.27
+        },
+        "all_slices_sites": {
+          "RUNMC": 82.3,
+          "BMC": 85.75,
+          "I2CVB": 83.61,
+          "UCL": 81.24,
+          "BIDMC": 80.66,
+          "HK": 82.41
+        },
+        "macro_2d_fg_dice": 76.33,
+        "macro_2d_all_dice": 82.66
+      },
+      "6_FedAvg+Local-FT": {
+        "fg_only_sites": {
+          "RUNMC": 84.51,
+          "BMC": 83.25,
+          "I2CVB": 81.41,
+          "UCL": 80.22,
+          "BIDMC": 80.11,
+          "HK": 80.76
+        },
+        "all_slices_sites": {
+          "RUNMC": 84.05,
+          "BMC": 88.27,
+          "I2CVB": 86.76,
+          "UCL": 82.51,
+          "BIDMC": 85.43,
+          "HK": 83.54
+        },
+        "macro_2d_fg_dice": 81.71,
+        "macro_2d_all_dice": 85.09
+      },
+      "7_Centralized-Pooled": {
+        "fg_only_sites": {
+          "RUNMC": 85.24,
+          "BMC": 83.96,
+          "I2CVB": 82.99,
+          "UCL": 80.59,
+          "BIDMC": 80.78,
+          "HK": 83.55
+        },
+        "all_slices_sites": {
+          "RUNMC": 85.44,
+          "BMC": 89.79,
+          "I2CVB": 87.53,
+          "UCL": 87.12,
+          "BIDMC": 87.69,
+          "HK": 86.81
+        },
+        "macro_2d_fg_dice": 82.85,
+        "macro_2d_all_dice": 87.4
+      }
+    },
+    "slice_random_leaky_2d": {
+      "1_Local-Only": {
+        "fg_only_sites": {
+          "RUNMC": 87.93,
+          "BMC": 87.31,
+          "I2CVB": 90.62,
+          "UCL": 83.05,
+          "BIDMC": 88.16,
+          "HK": 83.82
+        },
+        "all_slices_sites": {
+          "RUNMC": 86.71,
+          "BMC": 91.64,
+          "I2CVB": 93.76,
+          "UCL": 84.38,
+          "BIDMC": 90.23,
+          "HK": 85.91
+        },
+        "macro_2d_fg_dice": 86.82,
+        "macro_2d_all_dice": 88.77
+      },
+      "2_FedAvg": {
+        "fg_only_sites": {
+          "RUNMC": 80.8,
+          "BMC": 86.0,
+          "I2CVB": 88.46,
+          "UCL": 69.96,
+          "BIDMC": 73.42,
+          "HK": 77.77
+        },
+        "all_slices_sites": {
+          "RUNMC": 84.63,
+          "BMC": 89.47,
+          "I2CVB": 89.06,
+          "UCL": 82.53,
+          "BIDMC": 85.34,
+          "HK": 84.33
+        },
+        "macro_2d_fg_dice": 79.4,
+        "macro_2d_all_dice": 85.89
+      },
+      "6_FedAvg+Local-FT": {
+        "fg_only_sites": {
+          "RUNMC": 86.24,
+          "BMC": 86.66,
+          "I2CVB": 89.88,
+          "UCL": 82.55,
+          "BIDMC": 86.29,
+          "HK": 85.93
+        },
+        "all_slices_sites": {
+          "RUNMC": 86.51,
+          "BMC": 91.8,
+          "I2CVB": 92.9,
+          "UCL": 86.0,
+          "BIDMC": 89.87,
+          "HK": 87.42
+        },
+        "macro_2d_fg_dice": 86.26,
+        "macro_2d_all_dice": 89.08
+      },
+      "7_Centralized-Pooled": {
+        "fg_only_sites": {
+          "RUNMC": 87.84,
+          "BMC": 87.02,
+          "I2CVB": 89.78,
+          "UCL": 82.43,
+          "BIDMC": 86.51,
+          "HK": 87.33
+        },
+        "all_slices_sites": {
+          "RUNMC": 86.64,
+          "BMC": 91.32,
+          "I2CVB": 94.26,
+          "UCL": 88.44,
+          "BIDMC": 90.75,
+          "HK": 89.57
+        },
+        "macro_2d_fg_dice": 86.82,
+        "macro_2d_all_dice": 90.16
+      }
+    }
+  },
+  "contrast_B_patient_disjoint_2d_vs_3d": {
+    "2d_slice_summary": {
+      "1_Local-Only": {
+        "fg_only_sites": {
+          "RUNMC": 85.26,
+          "BMC": 81.42,
+          "I2CVB": 83.66,
+          "UCL": 79.11,
+          "BIDMC": 78.78,
+          "HK": 81.03
+        },
+        "all_slices_sites": {
+          "RUNMC": 84.76,
+          "BMC": 89.72,
+          "I2CVB": 87.79,
+          "UCL": 80.33,
+          "BIDMC": 81.5,
+          "HK": 80.56
+        },
+        "macro_2d_fg_dice": 81.54,
+        "macro_2d_all_dice": 84.11
+      },
+      "2_FedAvg": {
+        "fg_only_sites": {
+          "RUNMC": 79.02,
+          "BMC": 82.64,
+          "I2CVB": 81.98,
+          "UCL": 72.19,
+          "BIDMC": 67.9,
+          "HK": 74.27
+        },
+        "all_slices_sites": {
+          "RUNMC": 82.3,
+          "BMC": 85.75,
+          "I2CVB": 83.61,
+          "UCL": 81.24,
+          "BIDMC": 80.66,
+          "HK": 82.41
+        },
+        "macro_2d_fg_dice": 76.33,
+        "macro_2d_all_dice": 82.66
+      },
+      "6_FedAvg+Local-FT": {
+        "fg_only_sites": {
+          "RUNMC": 84.51,
+          "BMC": 83.25,
+          "I2CVB": 81.41,
+          "UCL": 80.22,
+          "BIDMC": 80.11,
+          "HK": 80.76
+        },
+        "all_slices_sites": {
+          "RUNMC": 84.05,
+          "BMC": 88.27,
+          "I2CVB": 86.76,
+          "UCL": 82.51,
+          "BIDMC": 85.43,
+          "HK": 83.54
+        },
+        "macro_2d_fg_dice": 81.71,
+        "macro_2d_all_dice": 85.09
+      },
+      "7_Centralized-Pooled": {
+        "fg_only_sites": {
+          "RUNMC": 85.24,
+          "BMC": 83.96,
+          "I2CVB": 82.99,
+          "UCL": 80.59,
+          "BIDMC": 80.78,
+          "HK": 83.55
+        },
+        "all_slices_sites": {
+          "RUNMC": 85.44,
+          "BMC": 89.79,
+          "I2CVB": 87.53,
+          "UCL": 87.12,
+          "BIDMC": 87.69,
+          "HK": 86.81
+        },
+        "macro_2d_fg_dice": 82.85,
+        "macro_2d_all_dice": 87.4
+      }
+    },
+    "3d_patient_summary": {
+      "1_Local-Only": {
+        "sites": {
+          "RUNMC": {
+            "n_patients": 30,
+            "mean_dice": 89.79821391966155,
+            "std_dice": 4.118408311366171,
+            "mean_hd95": 4.6973735226355915,
+            "std_hd95": 2.7445168895423993,
+            "n_pred_empty": 0
+          },
+          "BMC": {
+            "n_patients": 30,
+            "mean_dice": 88.4115224312216,
+            "std_dice": 3.133039787639979,
+            "mean_hd95": 4.078289752002627,
+            "std_hd95": 1.5852237762478274,
+            "n_pred_empty": 0
+          },
+          "I2CVB": {
+            "n_patients": 19,
+            "mean_dice": 84.56780396658841,
+            "std_dice": 4.2861118176751525,
+            "mean_hd95": 8.560871057239954,
+            "std_hd95": 13.10538110023876,
+            "n_pred_empty": 0
+          },
+          "UCL": {
+            "n_patients": 13,
+            "mean_dice": 84.49869264894005,
+            "std_dice": 3.1726879942877844,
+            "mean_hd95": 7.174515851244364,
+            "std_hd95": 4.380268447512476,
+            "n_pred_empty": 0
+          },
+          "BIDMC": {
+            "n_patients": 12,
+            "mean_dice": 84.5059126532001,
+            "std_dice": 7.639636479425802,
+            "mean_hd95": 7.75257196141785,
+            "std_hd95": 10.43059980754377,
+            "n_pred_empty": 0
+          },
+          "HK": {
+            "n_patients": 12,
+            "mean_dice": 85.79009653766741,
+            "std_dice": 3.4052550209002277,
+            "mean_hd95": 5.650465558166594,
+            "std_hd95": 2.744695176181219,
+            "n_pred_empty": 0
+          }
+        },
+        "macro_dice": 86.26204035954652,
+        "worst_site": "UCL",
+        "worst_dice": 84.49869264894005,
+        "macro_hd95": 6.319014617117831,
+        "worst_hd95_site": "I2CVB",
+        "worst_hd95": 8.560871057239954
+      },
+      "2_FedAvg": {
+        "sites": {
+          "RUNMC": {
+            "n_patients": 30,
+            "mean_dice": 88.26689038449341,
+            "std_dice": 6.168789979624194,
+            "mean_hd95": 5.390374640824869,
+            "std_hd95": 5.8696050742989305,
+            "n_pred_empty": 0
+          },
+          "BMC": {
+            "n_patients": 30,
+            "mean_dice": 86.9563192867765,
+            "std_dice": 3.5288861293988907,
+            "mean_hd95": 4.546607470921892,
+            "std_hd95": 1.494243476923411,
+            "n_pred_empty": 0
+          },
+          "I2CVB": {
+            "n_patients": 19,
+            "mean_dice": 81.1770212909543,
+            "std_dice": 6.857400365913887,
+            "mean_hd95": 7.747205049366825,
+            "std_hd95": 10.021187178889862,
+            "n_pred_empty": 0
+          },
+          "UCL": {
+            "n_patients": 13,
+            "mean_dice": 83.57105192906208,
+            "std_dice": 9.552577377625788,
+            "mean_hd95": 8.704660358267207,
+            "std_hd95": 8.90213244403529,
+            "n_pred_empty": 0
+          },
+          "BIDMC": {
+            "n_patients": 12,
+            "mean_dice": 80.12883836469155,
+            "std_dice": 11.267000548460155,
+            "mean_hd95": 6.1936134171692485,
+            "std_hd95": 3.459766598327551,
+            "n_pred_empty": 0
+          },
+          "HK": {
+            "n_patients": 12,
+            "mean_dice": 85.02473087620089,
+            "std_dice": 6.930444096374537,
+            "mean_hd95": 5.440529369519335,
+            "std_hd95": 1.9727157596657707,
+            "n_pred_empty": 0
+          }
+        },
+        "macro_dice": 84.18747535536312,
+        "worst_site": "BIDMC",
+        "worst_dice": 80.12883836469155,
+        "macro_hd95": 6.337165051011563,
+        "worst_hd95_site": "UCL",
+        "worst_hd95": 8.704660358267207
+      },
+      "6_FedAvg+Local-FT": {
+        "sites": {
+          "RUNMC": {
+            "n_patients": 30,
+            "mean_dice": 90.46098125397398,
+            "std_dice": 3.989278931923045,
+            "mean_hd95": 4.5843503177393226,
+            "std_hd95": 3.4243641217427645,
+            "n_pred_empty": 0
+          },
+          "BMC": {
+            "n_patients": 30,
+            "mean_dice": 88.38632659227572,
+            "std_dice": 2.6185976648721128,
+            "mean_hd95": 4.256160158010574,
+            "std_hd95": 2.1217512389606648,
+            "n_pred_empty": 0
+          },
+          "I2CVB": {
+            "n_patients": 19,
+            "mean_dice": 83.18536070398632,
+            "std_dice": 6.279542698123315,
+            "mean_hd95": 7.151876689601035,
+            "std_hd95": 11.59289181766578,
+            "n_pred_empty": 0
+          },
+          "UCL": {
+            "n_patients": 13,
+            "mean_dice": 85.40838625657487,
+            "std_dice": 5.903697420818287,
+            "mean_hd95": 10.824484232358646,
+            "std_hd95": 12.372337993171884,
+            "n_pred_empty": 0
+          },
+          "BIDMC": {
+            "n_patients": 12,
+            "mean_dice": 85.7829893707152,
+            "std_dice": 9.038898648549328,
+            "mean_hd95": 4.810097689648729,
+            "std_hd95": 2.651852227345181,
+            "n_pred_empty": 0
+          },
+          "HK": {
+            "n_patients": 12,
+            "mean_dice": 87.55881893014906,
+            "std_dice": 2.660762098238171,
+            "mean_hd95": 4.833499893786005,
+            "std_hd95": 1.5269501784230535,
+            "n_pred_empty": 0
+          }
+        },
+        "macro_dice": 86.79714385127919,
+        "worst_site": "I2CVB",
+        "worst_dice": 83.18536070398632,
+        "macro_hd95": 6.0767448301907185,
+        "worst_hd95_site": "UCL",
+        "worst_hd95": 10.824484232358646
+      },
+      "7_Centralized-Pooled": {
+        "sites": {
+          "RUNMC": {
+            "n_patients": 30,
+            "mean_dice": 91.18874082531335,
+            "std_dice": 2.6334051691833893,
+            "mean_hd95": 3.845332386620353,
+            "std_hd95": 1.1948534045454065,
+            "n_pred_empty": 0
+          },
+          "BMC": {
+            "n_patients": 30,
+            "mean_dice": 89.15584275832957,
+            "std_dice": 2.717907703130293,
+            "mean_hd95": 3.8384907780407027,
+            "std_hd95": 1.1292300765366552,
+            "n_pred_empty": 0
+          },
+          "I2CVB": {
+            "n_patients": 19,
+            "mean_dice": 84.52056112906148,
+            "std_dice": 5.496973969516763,
+            "mean_hd95": 4.848826576061465,
+            "std_hd95": 1.891329220129276,
+            "n_pred_empty": 0
+          },
+          "UCL": {
+            "n_patients": 13,
+            "mean_dice": 88.40797770336556,
+            "std_dice": 5.91049672429464,
+            "mean_hd95": 4.90772599230727,
+            "std_hd95": 4.367349812315731,
+            "n_pred_empty": 0
+          },
+          "BIDMC": {
+            "n_patients": 12,
+            "mean_dice": 88.44650594511091,
+            "std_dice": 6.10929978201832,
+            "mean_hd95": 3.8583477247584637,
+            "std_hd95": 1.9623231597965778,
+            "n_pred_empty": 0
+          },
+          "HK": {
+            "n_patients": 12,
+            "mean_dice": 88.36106864994123,
+            "std_dice": 3.43747476808384,
+            "mean_hd95": 4.2661283426968755,
+            "std_hd95": 1.2285167540079636,
+            "n_pred_empty": 0
+          }
+        },
+        "macro_dice": 88.34678283518703,
+        "worst_site": "I2CVB",
+        "worst_dice": 84.52056112906148,
+        "macro_hd95": 4.260808633414189,
+        "worst_hd95_site": "UCL",
+        "worst_hd95": 4.90772599230727
+      }
+    }
+  },
+  "elapsed_min": 122.28
+}

@@ -1,0 +1,272 @@
+{
+  "_provenance": {
+    "source_role": "Difference-in-differences interaction intervals on T_off",
+    "cleaning_policy": "Legacy internal keys renamed per LEGACY_KEY_MAPPING.md; local filesystem path fields removed. Zero metric values altered."
+  },
+  "protocol": "Strict 3-seed shared-index group_id-clustered stratified Bootstrap (n_boot=2000, seed=2026) DiD interaction CIs & exhaustive 5-method range audit on identical 4,650 T_off (strictly 0 GPU).",
+  "anchor_exact_matches": "7/8",
+  "anchor_checks": [
+    {
+      "combo": "DINOv2-ViT-B14|BalSoft|Official_Leaky",
+      "got": [
+        -0.45,
+        -2.24,
+        1.34
+      ],
+      "ref": [
+        -0.45,
+        -2.24,
+        1.34
+      ],
+      "exact_match": true
+    },
+    {
+      "combo": "DINOv2-ViT-B14|BalSoft|Purged_Clean",
+      "got": [
+        1.49,
+        -0.68,
+        3.72
+      ],
+      "ref": [
+        1.49,
+        -0.68,
+        3.72
+      ],
+      "exact_match": true
+    },
+    {
+      "combo": "DINOv2-ViT-B14|CE|Official_Leaky",
+      "got": [
+        -2.16,
+        -4.18,
+        -0.23
+      ],
+      "ref": [
+        -2.16,
+        -4.18,
+        -0.23
+      ],
+      "exact_match": true
+    },
+    {
+      "combo": "DINOv2-ViT-B14|CE|Purged_Clean",
+      "got": [
+        2.53,
+        0.44,
+        4.6
+      ],
+      "ref": [
+        2.53,
+        0.44,
+        4.6
+      ],
+      "exact_match": true
+    },
+    {
+      "combo": "CLIP-ViT-B16|BalSoft|Official_Leaky",
+      "got": [
+        -0.71,
+        -2.49,
+        1.13
+      ],
+      "ref": [
+        -0.7,
+        -2.49,
+        1.13
+      ],
+      "exact_match": false
+    },
+    {
+      "combo": "CLIP-ViT-B16|BalSoft|Purged_Clean",
+      "got": [
+        2.42,
+        0.41,
+        4.55
+      ],
+      "ref": [
+        2.42,
+        0.41,
+        4.55
+      ],
+      "exact_match": true
+    },
+    {
+      "combo": "CLIP-ViT-B16|CE|Official_Leaky",
+      "got": [
+        -0.12,
+        -2.02,
+        1.82
+      ],
+      "ref": [
+        -0.11,
+        -2.02,
+        1.82
+      ],
+      "exact_match": true
+    },
+    {
+      "combo": "CLIP-ViT-B16|CE|Purged_Clean",
+      "got": [
+        1.61,
+        -0.46,
+        3.85
+      ],
+      "ref": [
+        1.61,
+        -0.46,
+        3.85
+      ],
+      "exact_match": true
+    }
+  ],
+  "range_audit_all5_methods": {
+    "strict_positive_mixed_minus_purged_sens_count": "40/40",
+    "MEL_sens_Mixed_minus_Purged_all5": {
+      "min": 4.81,
+      "min_src": "CLIP-ViT-B16|BalSoft|4_Ditto",
+      "max": 8.68,
+      "max_src": "DINOv2-ViT-B14|BalSoft|1_Local-Only"
+    },
+    "SCC_BalSoft_sens_Mixed_minus_Purged_all5": {
+      "min": 15.38,
+      "min_src": "CLIP-ViT-B16|BalSoft|4_Ditto",
+      "max": 25.18,
+      "max_src": "DINOv2-ViT-B14|BalSoft|1_Local-Only"
+    },
+    "SCC_CE_sens_Mixed_minus_Purged_all5": {
+      "min": 8.86,
+      "min_src": "CLIP-ViT-B16|CE|2_FedAvg",
+      "max": 17.01,
+      "max_src": "DINOv2-ViT-B14|CE|1_Local-Only"
+    },
+    "MEL_ppv_Mixed_minus_Purged_all5": {
+      "min": 7.66,
+      "min_src": "CLIP-ViT-B16|BalSoft|4_Ditto",
+      "max": 12.66,
+      "max_src": "CLIP-ViT-B16|CE|1_Local-Only"
+    },
+    "SCC_BalSoft_ppv_Mixed_minus_Purged_all5": {
+      "min": 10.84,
+      "min_src": "CLIP-ViT-B16|BalSoft|4_Ditto",
+      "max": 20.49,
+      "max_src": "DINOv2-ViT-B14|BalSoft|1_Local-Only"
+    },
+    "SCC_CE_ppv_Mixed_minus_Purged_all5": {
+      "min": 15.13,
+      "min_src": "CLIP-ViT-B16|CE|2_FedAvg",
+      "max": 33.1,
+      "max_src": "DINOv2-ViT-B14|CE|2_FedAvg"
+    }
+  },
+  "did_interaction_ci": {
+    "DINOv2-ViT-B14": {
+      "BalSoft": {
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 1.94,
+          "ci_lo": -0.43,
+          "ci_hi": 4.37,
+          "crosses_zero": true
+        },
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 1.67,
+          "ci_lo": -0.39,
+          "ci_hi": 3.82,
+          "crosses_zero": true
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 2.76,
+          "ci_lo": 0.67,
+          "ci_hi": 4.93,
+          "crosses_zero": false
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 2.48,
+          "ci_lo": 0.65,
+          "ci_hi": 4.31,
+          "crosses_zero": false
+        }
+      },
+      "CE": {
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 4.69,
+          "ci_lo": 2.64,
+          "ci_hi": 6.72,
+          "crosses_zero": false
+        },
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 3.29,
+          "ci_lo": 1.32,
+          "ci_hi": 5.2,
+          "crosses_zero": false
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 2.4,
+          "ci_lo": 0.48,
+          "ci_hi": 4.19,
+          "crosses_zero": false
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 2.66,
+          "ci_lo": 0.62,
+          "ci_hi": 4.61,
+          "crosses_zero": false
+        }
+      }
+    },
+    "CLIP-ViT-B16": {
+      "BalSoft": {
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 3.13,
+          "ci_lo": 0.93,
+          "ci_hi": 5.33,
+          "crosses_zero": false
+        },
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 1.33,
+          "ci_lo": -0.74,
+          "ci_hi": 3.44,
+          "crosses_zero": true
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 3.03,
+          "ci_lo": 1.36,
+          "ci_hi": 4.65,
+          "crosses_zero": false
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 1.61,
+          "ci_lo": -0.1,
+          "ci_hi": 3.32,
+          "crosses_zero": true
+        }
+      },
+      "CE": {
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 1.73,
+          "ci_lo": -0.64,
+          "ci_hi": 4.23,
+          "crosses_zero": true
+        },
+        "Pooled_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 1.56,
+          "ci_lo": -0.59,
+          "ci_hi": 3.63,
+          "crosses_zero": true
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Official": {
+          "point_did": 1.84,
+          "ci_lo": -0.16,
+          "ci_hi": 4.0,
+          "crosses_zero": true
+        },
+        "LocalFT_minus_LocalOnly_DiD_Purged_minus_Mixed": {
+          "point_did": 1.41,
+          "ci_lo": -0.37,
+          "ci_hi": 3.25,
+          "crosses_zero": true
+        }
+      }
+    }
+  },
+  "elapsed_sec": 39.5
+}

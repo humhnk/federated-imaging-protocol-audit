@@ -1,0 +1,824 @@
+{
+  "_provenance": {
+    "source_role": "Supplementary strict 3-seed shared-cluster-index paired bootstrap CIs",
+    "cleaning_policy": "Legacy internal keys renamed per LEGACY_KEY_MAPPING.md; local filesystem path fields removed. Zero metric values altered."
+  },
+  "method": "strict_3seed_shared_patient_index_stratified_bootstrap_2000 (rng_seed=2026, identical to Fix A)",
+  "stage2B_dinov2_lora_extra": {
+    "LocalFT_minus_LocalOnly": {
+      "diff_macro_dice": {
+        "point_diff": 1.8,
+        "boot_mean": 1.8,
+        "ci_lo": 1.1,
+        "ci_hi": 2.57,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "point_diff": 0.57,
+        "boot_mean": 1.52,
+        "ci_lo": -0.98,
+        "ci_hi": 5.98,
+        "crosses_zero": true
+      },
+      "diff_macro_hd95": {
+        "point_diff": -0.38,
+        "boot_mean": -0.37,
+        "ci_lo": -0.77,
+        "ci_hi": -0.02,
+        "crosses_zero": false
+      }
+    },
+    "FedProx_minus_FedAvg": {
+      "diff_macro_dice": {
+        "point_diff": -0.14,
+        "boot_mean": -0.14,
+        "ci_lo": -0.28,
+        "ci_hi": -0.0,
+        "crosses_zero": false
+      },
+      "diff_worst_dice": {
+        "point_diff": -0.15,
+        "boot_mean": -0.12,
+        "ci_lo": -0.5,
+        "ci_hi": 0.31,
+        "crosses_zero": true
+      },
+      "diff_macro_hd95": {
+        "point_diff": 0.15,
+        "boot_mean": 0.14,
+        "ci_lo": -0.01,
+        "ci_hi": 0.34,
+        "crosses_zero": true
+      }
+    },
+    "LocalDecNorm_minus_FedAvg": {
+      "diff_macro_dice": {
+        "point_diff": -0.55,
+        "boot_mean": -0.55,
+        "ci_lo": -1.49,
+        "ci_hi": 0.36,
+        "crosses_zero": true
+      },
+      "diff_worst_dice": {
+        "point_diff": -1.01,
+        "boot_mean": -1.15,
+        "ci_lo": -4.16,
+        "ci_hi": 1.27,
+        "crosses_zero": true
+      },
+      "diff_macro_hd95": {
+        "point_diff": -0.14,
+        "boot_mean": -0.16,
+        "ci_lo": -0.71,
+        "ci_hi": 0.46,
+        "crosses_zero": true
+      }
+    }
+  },
+  "stage3_full_and_central_lab": {
+    "K1": {
+      "seeds": [
+        "0",
+        "1",
+        "42"
+      ],
+      "point_summary_3seed": {
+        "1_Local-Only(Lab)": {
+          "per_seed_macro_dice": [
+            67.14,
+            72.34,
+            64.38
+          ],
+          "macro_dice_mean": 67.96,
+          "macro_dice_sd": 4.04,
+          "per_seed_worst_dice": [
+            57.44,
+            58.89,
+            51.37
+          ],
+          "worst_dice_mean": 55.9,
+          "worst_dice_sd": 3.99,
+          "worst_sites_by_seed": [
+            "RUNMC",
+            "I2CVB",
+            "RUNMC"
+          ],
+          "per_seed_hd95": [
+            16.19,
+            12.16,
+            13.33
+          ],
+          "macro_hd95_mean": 13.89,
+          "macro_hd95_sd": 2.07
+        },
+        "2_FedAvg-LoRA(Lab)": {
+          "per_seed_macro_dice": [
+            79.43,
+            79.54,
+            79.11
+          ],
+          "macro_dice_mean": 79.36,
+          "macro_dice_sd": 0.22,
+          "per_seed_worst_dice": [
+            69.2,
+            68.45,
+            72.56
+          ],
+          "worst_dice_mean": 70.07,
+          "worst_dice_sd": 2.19,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            11.18,
+            10.13,
+            9.22
+          ],
+          "macro_hd95_mean": 10.18,
+          "macro_hd95_sd": 0.98
+        },
+        "3_FedAvg-LoRA+Local-FT(Lab)": {
+          "per_seed_macro_dice": [
+            79.63,
+            80.41,
+            79.51
+          ],
+          "macro_dice_mean": 79.85,
+          "macro_dice_sd": 0.49,
+          "per_seed_worst_dice": [
+            71.02,
+            70.45,
+            74.47
+          ],
+          "worst_dice_mean": 71.98,
+          "worst_dice_sd": 2.18,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            10.65,
+            10.12,
+            7.31
+          ],
+          "macro_hd95_mean": 9.36,
+          "macro_hd95_sd": 1.8
+        },
+        "4_FedSemi-MT+Local-FT": {
+          "per_seed_macro_dice": [
+            80.77,
+            81.47,
+            80.67
+          ],
+          "macro_dice_mean": 80.97,
+          "macro_dice_sd": 0.44,
+          "per_seed_worst_dice": [
+            70.75,
+            71.51,
+            74.57
+          ],
+          "worst_dice_mean": 72.28,
+          "worst_dice_sd": 2.02,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            8.48,
+            6.66,
+            6.68
+          ],
+          "macro_hd95_mean": 7.27,
+          "macro_hd95_sd": 1.04
+        },
+        "5a_Centralized-Lab(Diag)": {
+          "per_seed_macro_dice": [
+            81.32,
+            83.51,
+            81.24
+          ],
+          "macro_dice_mean": 82.02,
+          "macro_dice_sd": 1.29,
+          "per_seed_worst_dice": [
+            75.98,
+            77.44,
+            76.79
+          ],
+          "worst_dice_mean": 76.74,
+          "worst_dice_sd": 0.73,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            6.97,
+            5.86,
+            6.93
+          ],
+          "macro_hd95_mean": 6.59,
+          "macro_hd95_sd": 0.63
+        },
+        "5_Centralized-Semi": {
+          "per_seed_macro_dice": [
+            81.63,
+            81.63,
+            82.44
+          ],
+          "macro_dice_mean": 81.9,
+          "macro_dice_sd": 0.47,
+          "per_seed_worst_dice": [
+            72.36,
+            65.12,
+            76.81
+          ],
+          "worst_dice_mean": 71.43,
+          "worst_dice_sd": 5.9,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            6.82,
+            6.0,
+            6.01
+          ],
+          "macro_hd95_mean": 6.28,
+          "macro_hd95_sd": 0.47
+        },
+        "Full_Centralized_Pooled": {
+          "per_seed_macro_dice": [
+            88.51,
+            88.6,
+            88.62
+          ],
+          "macro_dice_mean": 88.58,
+          "macro_dice_sd": 0.06,
+          "per_seed_worst_dice": [
+            84.06,
+            83.62,
+            84.96
+          ],
+          "worst_dice_mean": 84.21,
+          "worst_dice_sd": 0.68,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            4.04,
+            3.87,
+            4.02
+          ],
+          "macro_hd95_mean": 3.98,
+          "macro_hd95_sd": 0.09
+        }
+      },
+      "supplement_comparisons": {
+        "LocalFTLab_minus_LocalOnly": {
+          "diff_macro_dice": {
+            "point_diff": 11.89,
+            "boot_mean": 11.89,
+            "ci_lo": 10.29,
+            "ci_hi": 13.6,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 16.08,
+            "boot_mean": 16.64,
+            "ci_lo": 12.54,
+            "ci_hi": 20.7,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -4.53,
+            "boot_mean": -4.52,
+            "ci_lo": -7.03,
+            "ci_hi": -2.31,
+            "crosses_zero": false
+          }
+        },
+        "CentralLab_minus_FedAvgLab": {
+          "diff_macro_dice": {
+            "point_diff": 2.66,
+            "boot_mean": 2.66,
+            "ci_lo": 2.02,
+            "ci_hi": 3.31,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 6.66,
+            "boot_mean": 6.56,
+            "ci_lo": 4.13,
+            "ci_hi": 9.1,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -3.59,
+            "boot_mean": -3.59,
+            "ci_lo": -5.1,
+            "ci_hi": -2.31,
+            "crosses_zero": false
+          }
+        },
+        "CentralLab_minus_LocalFTLab": {
+          "diff_macro_dice": {
+            "point_diff": 2.18,
+            "boot_mean": 2.17,
+            "ci_lo": 1.68,
+            "ci_hi": 2.64,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 4.76,
+            "boot_mean": 4.68,
+            "ci_lo": 3.24,
+            "ci_hi": 6.09,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -2.77,
+            "boot_mean": -2.76,
+            "ci_lo": -4.42,
+            "ci_hi": -1.4,
+            "crosses_zero": false
+          }
+        },
+        "CentSemi_minus_CentralLab": {
+          "diff_macro_dice": {
+            "point_diff": -0.12,
+            "boot_mean": -0.13,
+            "ci_lo": -0.79,
+            "ci_hi": 0.49,
+            "crosses_zero": true
+          },
+          "diff_worst_dice": {
+            "point_diff": -5.31,
+            "boot_mean": -5.25,
+            "ci_lo": -8.0,
+            "ci_hi": -2.57,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -0.31,
+            "boot_mean": -0.31,
+            "ci_lo": -0.71,
+            "ci_hi": 0.07,
+            "crosses_zero": true
+          }
+        },
+        "FullPooled_minus_CentralLab": {
+          "diff_macro_dice": {
+            "point_diff": 6.55,
+            "boot_mean": 6.55,
+            "ci_lo": 5.73,
+            "ci_hi": 7.42,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 7.48,
+            "boot_mean": 7.56,
+            "ci_lo": 4.75,
+            "ci_hi": 10.21,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -2.61,
+            "boot_mean": -2.61,
+            "ci_lo": -3.23,
+            "ci_hi": -2.07,
+            "crosses_zero": false
+          }
+        }
+      },
+      "per_seed_centsemi_stability": {
+        "0": {
+          "CentSemi_minus_CentralLab_macro": {
+            "point_diff": 0.31,
+            "boot_mean": 0.3,
+            "ci_lo": -0.64,
+            "ci_hi": 1.27,
+            "crosses_zero": true
+          },
+          "CentSemi_minus_FedSemi_macro": {
+            "point_diff": 0.86,
+            "boot_mean": 0.85,
+            "ci_lo": -0.31,
+            "ci_hi": 2.0,
+            "crosses_zero": true
+          }
+        },
+        "1": {
+          "CentSemi_minus_CentralLab_macro": {
+            "point_diff": -1.88,
+            "boot_mean": -1.88,
+            "ci_lo": -3.12,
+            "ci_hi": -0.61,
+            "crosses_zero": false
+          },
+          "CentSemi_minus_FedSemi_macro": {
+            "point_diff": 0.16,
+            "boot_mean": 0.15,
+            "ci_lo": -1.37,
+            "ci_hi": 1.63,
+            "crosses_zero": true
+          }
+        },
+        "42": {
+          "CentSemi_minus_CentralLab_macro": {
+            "point_diff": 1.2,
+            "boot_mean": 1.2,
+            "ci_lo": 0.53,
+            "ci_hi": 1.88,
+            "crosses_zero": false
+          },
+          "CentSemi_minus_FedSemi_macro": {
+            "point_diff": 1.76,
+            "boot_mean": 1.75,
+            "ci_lo": 0.98,
+            "ci_hi": 2.55,
+            "crosses_zero": false
+          }
+        }
+      }
+    },
+    "K2": {
+      "seeds": [
+        "0",
+        "1",
+        "42"
+      ],
+      "point_summary_3seed": {
+        "1_Local-Only(Lab)": {
+          "per_seed_macro_dice": [
+            74.7,
+            77.58,
+            76.3
+          ],
+          "macro_dice_mean": 76.19,
+          "macro_dice_sd": 1.45,
+          "per_seed_worst_dice": [
+            68.58,
+            67.77,
+            71.47
+          ],
+          "worst_dice_mean": 69.27,
+          "worst_dice_sd": 1.95,
+          "worst_sites_by_seed": [
+            "BMC",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            11.73,
+            8.11,
+            10.23
+          ],
+          "macro_hd95_mean": 10.03,
+          "macro_hd95_sd": 1.82
+        },
+        "2_FedAvg-LoRA(Lab)": {
+          "per_seed_macro_dice": [
+            81.51,
+            80.73,
+            80.45
+          ],
+          "macro_dice_mean": 80.9,
+          "macro_dice_sd": 0.55,
+          "per_seed_worst_dice": [
+            71.62,
+            71.32,
+            69.01
+          ],
+          "worst_dice_mean": 70.65,
+          "worst_dice_sd": 1.43,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            7.96,
+            8.23,
+            9.86
+          ],
+          "macro_hd95_mean": 8.69,
+          "macro_hd95_sd": 1.03
+        },
+        "3_FedAvg-LoRA+Local-FT(Lab)": {
+          "per_seed_macro_dice": [
+            82.59,
+            81.75,
+            82.28
+          ],
+          "macro_dice_mean": 82.21,
+          "macro_dice_sd": 0.42,
+          "per_seed_worst_dice": [
+            76.27,
+            73.93,
+            77.29
+          ],
+          "worst_dice_mean": 75.83,
+          "worst_dice_sd": 1.72,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            7.07,
+            8.38,
+            8.21
+          ],
+          "macro_hd95_mean": 7.89,
+          "macro_hd95_sd": 0.72
+        },
+        "4_FedSemi-MT+Local-FT": {
+          "per_seed_macro_dice": [
+            83.67,
+            83.08,
+            83.01
+          ],
+          "macro_dice_mean": 83.25,
+          "macro_dice_sd": 0.37,
+          "per_seed_worst_dice": [
+            76.54,
+            75.82,
+            76.8
+          ],
+          "worst_dice_mean": 76.39,
+          "worst_dice_sd": 0.51,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            6.34,
+            6.24,
+            6.92
+          ],
+          "macro_hd95_mean": 6.5,
+          "macro_hd95_sd": 0.36
+        },
+        "5a_Centralized-Lab(Diag)": {
+          "per_seed_macro_dice": [
+            84.15,
+            84.5,
+            84.31
+          ],
+          "macro_dice_mean": 84.32,
+          "macro_dice_sd": 0.18,
+          "per_seed_worst_dice": [
+            80.46,
+            78.51,
+            79.54
+          ],
+          "worst_dice_mean": 79.5,
+          "worst_dice_sd": 0.98,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            5.54,
+            5.26,
+            6.69
+          ],
+          "macro_hd95_mean": 5.83,
+          "macro_hd95_sd": 0.76
+        },
+        "5_Centralized-Semi": {
+          "per_seed_macro_dice": [
+            84.22,
+            84.68,
+            85.15
+          ],
+          "macro_dice_mean": 84.68,
+          "macro_dice_sd": 0.47,
+          "per_seed_worst_dice": [
+            79.14,
+            76.9,
+            80.13
+          ],
+          "worst_dice_mean": 78.72,
+          "worst_dice_sd": 1.65,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            5.47,
+            5.1,
+            4.84
+          ],
+          "macro_hd95_mean": 5.14,
+          "macro_hd95_sd": 0.32
+        },
+        "Full_Centralized_Pooled": {
+          "per_seed_macro_dice": [
+            88.51,
+            88.6,
+            88.62
+          ],
+          "macro_dice_mean": 88.58,
+          "macro_dice_sd": 0.06,
+          "per_seed_worst_dice": [
+            84.06,
+            83.62,
+            84.96
+          ],
+          "worst_dice_mean": 84.21,
+          "worst_dice_sd": 0.68,
+          "worst_sites_by_seed": [
+            "I2CVB",
+            "I2CVB",
+            "I2CVB"
+          ],
+          "per_seed_hd95": [
+            4.04,
+            3.87,
+            4.02
+          ],
+          "macro_hd95_mean": 3.98,
+          "macro_hd95_sd": 0.09
+        }
+      },
+      "supplement_comparisons": {
+        "LocalFTLab_minus_LocalOnly": {
+          "diff_macro_dice": {
+            "point_diff": 6.01,
+            "boot_mean": 5.99,
+            "ci_lo": 4.75,
+            "ci_hi": 7.45,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 6.56,
+            "boot_mean": 7.14,
+            "ci_lo": 3.7,
+            "ci_hi": 10.92,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -2.14,
+            "boot_mean": -2.13,
+            "ci_lo": -3.6,
+            "ci_hi": -0.62,
+            "crosses_zero": false
+          }
+        },
+        "CentralLab_minus_FedAvgLab": {
+          "diff_macro_dice": {
+            "point_diff": 3.42,
+            "boot_mean": 3.42,
+            "ci_lo": 2.65,
+            "ci_hi": 4.18,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 8.85,
+            "boot_mean": 8.7,
+            "ci_lo": 5.3,
+            "ci_hi": 12.27,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -2.86,
+            "boot_mean": -2.84,
+            "ci_lo": -3.96,
+            "ci_hi": -1.73,
+            "crosses_zero": false
+          }
+        },
+        "CentralLab_minus_LocalFTLab": {
+          "diff_macro_dice": {
+            "point_diff": 2.11,
+            "boot_mean": 2.11,
+            "ci_lo": 1.66,
+            "ci_hi": 2.52,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 3.67,
+            "boot_mean": 3.53,
+            "ci_lo": 2.01,
+            "ci_hi": 4.64,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -2.06,
+            "boot_mean": -2.04,
+            "ci_lo": -3.1,
+            "ci_hi": -0.95,
+            "crosses_zero": false
+          }
+        },
+        "CentSemi_minus_CentralLab": {
+          "diff_macro_dice": {
+            "point_diff": 0.36,
+            "boot_mean": 0.36,
+            "ci_lo": -0.05,
+            "ci_hi": 0.76,
+            "crosses_zero": true
+          },
+          "diff_worst_dice": {
+            "point_diff": -0.78,
+            "boot_mean": -0.63,
+            "ci_lo": -2.39,
+            "ci_hi": 1.46,
+            "crosses_zero": true
+          },
+          "diff_macro_hd95": {
+            "point_diff": -0.69,
+            "boot_mean": -0.69,
+            "ci_lo": -1.14,
+            "ci_hi": -0.26,
+            "crosses_zero": false
+          }
+        },
+        "FullPooled_minus_CentralLab": {
+          "diff_macro_dice": {
+            "point_diff": 4.26,
+            "boot_mean": 4.27,
+            "ci_lo": 3.58,
+            "ci_hi": 5.03,
+            "crosses_zero": false
+          },
+          "diff_worst_dice": {
+            "point_diff": 4.71,
+            "boot_mean": 4.98,
+            "ci_lo": 2.72,
+            "ci_hi": 7.87,
+            "crosses_zero": false
+          },
+          "diff_macro_hd95": {
+            "point_diff": -1.85,
+            "boot_mean": -1.85,
+            "ci_lo": -2.36,
+            "ci_hi": -1.37,
+            "crosses_zero": false
+          }
+        }
+      },
+      "per_seed_centsemi_stability": {
+        "0": {
+          "CentSemi_minus_CentralLab_macro": {
+            "point_diff": 0.07,
+            "boot_mean": 0.07,
+            "ci_lo": -0.57,
+            "ci_hi": 0.68,
+            "crosses_zero": true
+          },
+          "CentSemi_minus_FedSemi_macro": {
+            "point_diff": 0.54,
+            "boot_mean": 0.55,
+            "ci_lo": -0.31,
+            "ci_hi": 1.37,
+            "crosses_zero": true
+          }
+        },
+        "1": {
+          "CentSemi_minus_CentralLab_macro": {
+            "point_diff": 0.18,
+            "boot_mean": 0.19,
+            "ci_lo": -0.36,
+            "ci_hi": 0.75,
+            "crosses_zero": true
+          },
+          "CentSemi_minus_FedSemi_macro": {
+            "point_diff": 1.61,
+            "boot_mean": 1.61,
+            "ci_lo": 0.63,
+            "ci_hi": 2.55,
+            "crosses_zero": false
+          }
+        },
+        "42": {
+          "CentSemi_minus_CentralLab_macro": {
+            "point_diff": 0.84,
+            "boot_mean": 0.83,
+            "ci_lo": 0.39,
+            "ci_hi": 1.27,
+            "crosses_zero": false
+          },
+          "CentSemi_minus_FedSemi_macro": {
+            "point_diff": 2.14,
+            "boot_mean": 2.13,
+            "ci_lo": 1.34,
+            "ci_hi": 2.92,
+            "crosses_zero": false
+          }
+        }
+      }
+    }
+  }
+}

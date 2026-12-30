@@ -1,0 +1,33 @@
+{
+  "description": "Globally group_id-disjoint re-splits over the concatenated official train (18,597) + official test (4,650) pool (23,247 images), frac_test=0.20, RNG default_rng(seed*1000+7). Multi-client groups assigned atomically first; remaining single-client groups stratified by majority label per client.",
+  "cross_client_multi_groups_total": 9,
+  "cross_client_multi_groups_test_count": 2,
+  "seeds": {
+    "0": {
+      "n_train": 18669,
+      "n_test": 4578,
+      "n_unique_train_groups": 9465,
+      "n_unique_test_groups": 2368,
+      "global_train_test_group_overlap": 0,
+      "mask_identical_to_original_reference_function": true
+    },
+    "1": {
+      "n_train": 18479,
+      "n_test": 4768,
+      "n_unique_train_groups": 9465,
+      "n_unique_test_groups": 2368,
+      "global_train_test_group_overlap": 0,
+      "mask_identical_to_original_reference_function": true
+    },
+    "42": {
+      "n_train": 18623,
+      "n_test": 4624,
+      "n_unique_train_groups": 9465,
+      "n_unique_test_groups": 2368,
+      "global_train_test_group_overlap": 0,
+      "mask_identical_to_original_reference_function": true
+    }
+  },
+  "seed42_common_cls_matches_sealed_step1": true,
+  "seed42_n5_cls_matches_sealed_step1": true
+}
