@@ -157,6 +157,17 @@ def main():
     verify("selected_labeled_patients_csv_matches_json_manifests", len(sp_rows) == expected_sp_rows,
            f"csv_rows={len(sp_rows)}, expected={expected_sp_rows}")
 
+    # 6. Cross-script DiD anchor strict two-decimal check (6/8 exact, 8/8 within 0.01 pp, 8/8 CI bounds identical)
+    did_doc = read_json("results/normalized_json/dermoscopy_did_interaction_ci.json")
+    ac_list = did_doc.get("anchor_checks", [])
+    n_ex = sum(1 for a in ac_list if a["got"] == a["ref"] and a["exact_match"] is True)
+    n_ci_eq = sum(1 for a in ac_list if a["got"][1:] == a["ref"][1:])
+    max_pt_diff = max(abs(round(a["got"][0] - a["ref"][0], 4)) for a in ac_list) if ac_list else 999.0
+    verify("did_anchor_strict_6_of_8_and_ci_exact",
+           len(ac_list) == 8 and n_ex == 6 and did_doc.get("anchor_exact_matches") == "6/8"
+           and n_ci_eq == 8 and max_pt_diff <= 0.0101,
+           f"exact={did_doc.get('anchor_exact_matches')}, ci_eq={n_ci_eq}/8, max_pt_diff={max_pt_diff:.2f}")
+
     summary = {
         "passed": len(failures) == 0,
         "total_checks": len(checks),

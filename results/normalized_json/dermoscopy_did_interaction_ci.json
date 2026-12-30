@@ -4,7 +4,7 @@
     "cleaning_policy": "Legacy internal keys renamed per LEGACY_KEY_MAPPING.md; local filesystem path fields removed. Zero metric values altered."
   },
   "protocol": "Strict 3-seed shared-index group_id-clustered stratified Bootstrap (n_boot=2000, seed=2026) DiD interaction CIs & exhaustive 5-method range audit on identical 4,650 T_off (strictly 0 GPU).",
-  "anchor_exact_matches": "7/8",
+  "anchor_exact_matches": "6/8",
   "anchor_checks": [
     {
       "combo": "DINOv2-ViT-B14|BalSoft|Official_Leaky",
@@ -102,7 +102,7 @@
         -2.02,
         1.82
       ],
-      "exact_match": true
+      "exact_match": false
     },
     {
       "combo": "CLIP-ViT-B16|CE|Purged_Clean",
@@ -268,5 +268,6 @@
       }
     }
   },
-  "elapsed_sec": 39.5
+  "elapsed_sec": 39.5,
+  "anchor_exact_match_note": "Strict two-decimal equality: 6/8 point estimates match identically, 2/8 differ by 0.01 pp due to intermediate rounding (CLIP BalSoft Official: -0.71 vs -0.70; CLIP CE Official: -0.12 vs -0.11), and all 8/8 95% CI bounds are identical."
 }
